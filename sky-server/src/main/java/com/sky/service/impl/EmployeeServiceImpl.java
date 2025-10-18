@@ -7,6 +7,7 @@ import com.sky.context.BaseContext;
 import com.sky.dto.EmployeeDTO;
 import com.sky.dto.EmployeeLoginDTO;
 import com.sky.dto.EmployeePageQueryDTO;
+import com.sky.dto.EmployeeUpdatePasswordDTO;
 import com.sky.entity.Employee;
 import com.sky.exception.AccountLockedException;
 import com.sky.exception.AccountNotFoundException;
@@ -127,6 +128,26 @@ public class EmployeeServiceImpl implements EmployeeService {
         BeanUtils.copyProperties(employeeDTO,employee); // 将dto转换为JavaBean
         employee.setUpdateTime(LocalDateTime.now());
         employee.setUpdateUser(BaseContext.getCurrentId());
+        employeeMapper.update(employee);
+    }
+
+    /**
+     * 修改员工密码
+     * @param employeeUpdatePasswordDTO
+     */
+    @Override
+    public void updateEmployee(EmployeeUpdatePasswordDTO employeeUpdatePasswordDTO) {
+        Employee employee = new Employee();
+        // 将EmployeeUpdatePasswordDTO转换为JavaBean
+        // 由于employeeUpdatePasswordDTO中的为empId，employee中的为id，二者不匹配无法使用该方法进行copy
+//        BeanUtils.copyProperties(employeeUpdatePasswordDTO,employee);
+
+        employee.setId(employeeUpdatePasswordDTO.getEmpId());
+        String newPassword = employeeUpdatePasswordDTO.getNewPassword();
+        // 将新密码进行md5加密
+        employee.setPassword(DigestUtils.md5DigestAsHex(newPassword.getBytes()));
+        employee.setUpdateUser(BaseContext.getCurrentId());
+        employee.setUpdateTime(LocalDateTime.now());
         employeeMapper.update(employee);
     }
 }
