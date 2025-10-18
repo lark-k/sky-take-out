@@ -40,5 +40,8 @@ public interface EmployeeMapper {
      * 禁用或者启用员工账号
      * @param employee
      */
-    void startOrStop(Employee employee);
+    void update(Employee employee);
+
+    @Select(value = "select * from employee where id = #{id}")
+    Employee getById(Long id);
 }
