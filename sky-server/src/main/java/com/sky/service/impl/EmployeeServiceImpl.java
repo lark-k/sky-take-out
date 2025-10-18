@@ -93,4 +93,18 @@ public class EmployeeServiceImpl implements EmployeeService {
         return employees;
     }
 
+    /**
+     * 禁用或者启用员工账号
+     * @param status
+     * @param id
+     */
+    @Override
+    public void startOrStop(Integer status, Integer id) {
+        Employee employee = Employee.builder()
+                .id(id.longValue())
+                .status(status)
+                .build();
+        employeeMapper.startOrStop(employee);
+    }
+
 }

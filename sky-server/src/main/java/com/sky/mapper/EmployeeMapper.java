@@ -35,4 +35,10 @@ public interface EmployeeMapper {
      * @return
      */
     List<Employee> pageQuery(EmployeePageQueryDTO employeePageQueryDTO);
+
+    /**
+     * 禁用或者启用员工账号
+     * @param employee
+     */
+    void startOrStop(Employee employee);
 }

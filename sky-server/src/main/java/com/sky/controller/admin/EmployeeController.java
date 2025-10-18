@@ -112,4 +112,17 @@ public class EmployeeController {
         PageResult pageResult = new PageResult(total, records);
         return Result.success(pageResult);
     }
+
+    /**
+     * 启用或禁用员工账号
+     * @param status
+     * @param id
+     * @return
+     */
+    @ApiOperation(value = "启用或禁用员工账号")
+    @PostMapping(value = "/status/{status}")
+    public Result startOrStop(@PathVariable(value = "status") Integer status,Integer id){
+        employeeService.startOrStop(status,id);
+        return Result.success();
+    }
 }
