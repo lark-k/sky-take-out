@@ -1,22 +1,26 @@
 package com.sky.controller.admin;
 
+import com.github.pagehelper.PageHelper;
+import com.github.pagehelper.PageInfo;
 import com.sky.constant.JwtClaimsConstant;
 import com.sky.dto.EmployeeDTO;
 import com.sky.dto.EmployeeLoginDTO;
+import com.sky.dto.EmployeePageQueryDTO;
 import com.sky.entity.Employee;
 import com.sky.properties.JwtProperties;
+import com.sky.result.PageResult;
 import com.sky.result.Result;
 import com.sky.service.EmployeeService;
 import com.sky.utils.JwtUtil;
 import com.sky.vo.EmployeeLoginVO;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -25,6 +29,7 @@ import java.util.Map;
 @RestController
 @RequestMapping("/admin/employee")
 @Slf4j
+@Api(tags = "员工相关接口")
 public class EmployeeController {
 
     @Autowired
@@ -38,6 +43,7 @@ public class EmployeeController {
      * @param employeeLoginDTO
      * @return
      */
+    @ApiOperation(value = "员工登录")
     @PostMapping("/login")
     public Result<EmployeeLoginVO> login(@RequestBody EmployeeLoginDTO employeeLoginDTO) {
         log.info("员工登录：{}", employeeLoginDTO);
@@ -67,6 +73,7 @@ public class EmployeeController {
      *
      * @return
      */
+    @ApiOperation(value = "退出")
     @PostMapping("/logout")
     public Result<String> logout() {
         return Result.success();
@@ -78,9 +85,31 @@ public class EmployeeController {
      * @param employeeDTO
      * @return
      */
+    @ApiOperation(value = "新增员工")
     @PostMapping
     public Result save(@RequestBody EmployeeDTO employeeDTO) {
         employeeService.save(employeeDTO);
         return Result.success();
+    }
+
+
+    /**
+     * 条件模糊分页查询显示员工列表
+     * @param employeePageQueryDTO
+     * @return
+     */
+    @GetMapping(value = "/page")
+    @ApiOperation(value = "条件模糊分页查询显示员工列表")
+    public Result pageQuery(EmployeePageQueryDTO employeePageQueryDTO){
+        log.info("employeePageQueryDTO={}",employeePageQueryDTO);
+        // 开始分页
+        PageHelper.startPage(employeePageQueryDTO.getPage(),employeePageQueryDTO.getPageSize());
+        // 分页条件查询
+        List<Employee> employees = employeeService.pageQuery(employeePageQueryDTO);
+        PageInfo<Employee> employeePageInfo = new PageInfo<>(employees);
+        Long total = employeePageInfo.getTotal();   // 总记录数
+        List<Employee> records = employeePageInfo.getList();    // 符合条件的记录
+        PageResult pageResult = new PageResult(total, records);
+        return Result.success(pageResult);
     }
 }
