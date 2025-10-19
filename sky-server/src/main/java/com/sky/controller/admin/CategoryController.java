@@ -104,4 +104,16 @@ public class CategoryController {
         categoryService.updateStatus(status,id);
         return Result.success();
     }
+
+    /**
+     * 删除分类
+     * @param id
+     * @return
+     */
+    @ApiOperation(value = "删除分类")
+    @DeleteMapping
+    public Result deleteCategory(Long id){
+        categoryService.deleteCategory(id);
+        return Result.success();
+    }
 }

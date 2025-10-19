@@ -44,4 +44,10 @@ public interface CategoryService {
      * @param id
      */
     void updateStatus(Integer status, Integer id);
+
+    /**
+     * 删除分类
+     * @param id
+     */
+    void deleteCategory(Long id);
 }

@@ -1,10 +1,14 @@
 package com.sky.service.impl;
 
+import com.sky.constant.MessageConstant;
 import com.sky.context.BaseContext;
 import com.sky.dto.CategoryDTO;
 import com.sky.dto.CategoryPageQueryDTO;
 import com.sky.entity.Category;
+import com.sky.exception.DeletionNotAllowedException;
 import com.sky.mapper.CategoryMapper;
+import com.sky.mapper.DishMapper;
+import com.sky.mapper.SetmealMapper;
 import com.sky.service.CategoryService;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
@@ -22,6 +26,10 @@ import java.util.List;
 public class CategoryServiceImpl implements CategoryService {
     @Resource
     private CategoryMapper categoryMapper;
+    @Resource
+    private DishMapper dishMapper;
+    @Resource
+    private SetmealMapper setmealMapper;
     /**
      * 条件分页查询
      * @param categoryPageQueryDTO
@@ -86,5 +94,23 @@ public class CategoryServiceImpl implements CategoryService {
         category.setUpdateUser(BaseContext.getCurrentId());
         category.setUpdateTime(LocalDateTime.now());
         categoryMapper.update(category);
+    }
+
+    /**
+     * 删除分类
+     * @param id
+     */
+    @Override
+    public void deleteCategory(Long id) {
+        // 删除分类前判断该分类下是否还有菜品/套餐
+        Integer dishCount = dishMapper.isExistDish(id);
+        Integer setmealCount = setmealMapper.isExistSetmeal(id);
+        if(dishCount > 0){  // 该分类下还有菜品，不能删除
+            throw new DeletionNotAllowedException(MessageConstant.CATEGORY_BE_RELATED_BY_DISH);
+        } else if (setmealCount > 0) {  // 该分类下还有套餐，不能删除
+            throw new DeletionNotAllowedException(MessageConstant.CATEGORY_BE_RELATED_BY_SETMEAL);
+        }else { // 允许删除
+            categoryMapper.delete(id);
+        }
     }
 }

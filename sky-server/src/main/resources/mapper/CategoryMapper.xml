@@ -38,6 +38,11 @@
             and id = #{id}
         </where>
     </update>
+    <delete id="delete">
+        delete
+        from category
+        where id = #{id}
+    </delete>
 
     <select id="pageQuery" resultType="com.sky.entity.Category">
         select * from category
