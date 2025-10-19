@@ -91,4 +91,17 @@ public class CategoryController {
         categoryService.update(categoryDTO);
         return Result.success();
     }
+
+    /**
+     * 修改分类启用还是禁用
+     * @param status
+     * @param id
+     * @return
+     */
+    @ApiOperation("修改分类启用or禁用")
+    @PostMapping(value = "/status/{status}")
+    public Result updateStatus(@PathVariable(value = "status") Integer status,Integer id){
+        categoryService.updateStatus(status,id);
+        return Result.success();
+    }
 }

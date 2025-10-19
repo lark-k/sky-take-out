@@ -72,4 +72,19 @@ public class CategoryServiceImpl implements CategoryService {
         category.setUpdateUser(BaseContext.getCurrentId());
         categoryMapper.update(category);
     }
+
+    /**
+     * 修改分类启用还是禁用
+     * @param status
+     * @param id
+     */
+    @Override
+    public void updateStatus(Integer status, Integer id) {
+        Category category = new Category();
+        category.setStatus(status);
+        category.setId(id.longValue());
+        category.setUpdateUser(BaseContext.getCurrentId());
+        category.setUpdateTime(LocalDateTime.now());
+        categoryMapper.update(category);
+    }
 }
