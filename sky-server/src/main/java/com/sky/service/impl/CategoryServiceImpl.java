@@ -1,12 +1,16 @@
 package com.sky.service.impl;
 
+import com.sky.context.BaseContext;
+import com.sky.dto.CategoryDTO;
 import com.sky.dto.CategoryPageQueryDTO;
 import com.sky.entity.Category;
 import com.sky.mapper.CategoryMapper;
 import com.sky.service.CategoryService;
+import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
+import java.time.LocalDateTime;
 import java.util.List;
 
 /**
@@ -27,5 +31,21 @@ public class CategoryServiceImpl implements CategoryService {
     public List<Category> pageQuery(CategoryPageQueryDTO categoryPageQueryDTO) {
         List<Category> categories = categoryMapper.pageQuery(categoryPageQueryDTO);
         return categories;
+    }
+
+    /**
+     * 新增菜品/套餐分类
+     * @param categoryDTO
+     */
+    @Override
+    public void saveCategory(CategoryDTO categoryDTO) {
+        Category category = new Category();
+        BeanUtils.copyProperties(categoryDTO,category);
+        category.setStatus(0);
+        category.setCreateTime(LocalDateTime.now());
+        category.setUpdateTime(LocalDateTime.now());
+        category.setCreateUser(BaseContext.getCurrentId());
+        category.setUpdateUser(BaseContext.getCurrentId());
+        categoryMapper.save(category);
     }
 }

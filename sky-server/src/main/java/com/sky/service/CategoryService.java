@@ -1,5 +1,6 @@
 package com.sky.service;
 
+import com.sky.dto.CategoryDTO;
 import com.sky.dto.CategoryPageQueryDTO;
 import com.sky.entity.Category;
 
@@ -17,4 +18,10 @@ public interface CategoryService {
      * @return
      */
     List<Category> pageQuery(CategoryPageQueryDTO categoryPageQueryDTO);
+
+    /**
+     * 新增菜品/套餐分类
+     * @param categoryDTO
+     */
+    void saveCategory(CategoryDTO categoryDTO);
 }

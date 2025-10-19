@@ -1,5 +1,6 @@
 package com.sky.mapper;
 
+import com.sky.dto.CategoryDTO;
 import com.sky.dto.CategoryPageQueryDTO;
 import com.sky.entity.Category;
 import org.apache.ibatis.annotations.Mapper;
@@ -19,4 +20,10 @@ public interface CategoryMapper {
      * @return
      */
     public List<Category> pageQuery(CategoryPageQueryDTO categoryPageQueryDTO);
+
+    /**
+     * 新增菜品/套餐分类
+     * @param category
+     */
+    void save(Category category);
 }
