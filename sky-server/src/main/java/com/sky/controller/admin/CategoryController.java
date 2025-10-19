@@ -38,6 +38,14 @@ public class CategoryController {
     @ApiOperation(value = "分页查询分类")
     @GetMapping(value = "/page")
     public Result pageQuery(CategoryPageQueryDTO categoryPageQueryDTO){
+        if (categoryPageQueryDTO.getType() != null){    // 根据分类类型分页查询
+            PageHelper.startPage(categoryPageQueryDTO.getPage(), categoryPageQueryDTO.getPageSize());   // 开始分页
+            // 以下sql将会自动分页
+            List<Category> categorys = categoryService.queryByCategory(categoryPageQueryDTO.getType(),categoryPageQueryDTO.getName());
+            PageInfo<Category> categoryPageInfo = new PageInfo<>(categorys);
+            PageResult pageResult = new PageResult(categoryPageInfo.getTotal(), categoryPageInfo.getList());
+            return Result.success(pageResult);
+        }
         // 开始分页
         PageHelper.startPage(categoryPageQueryDTO.getPage(),categoryPageQueryDTO.getPageSize());
         // 分页条件查询
@@ -58,4 +66,17 @@ public class CategoryController {
         categoryService.saveCategory(categoryDTO);
         return Result.success();
     }
+
+
+//    /**
+//     * 根据分类类型查询      （前端没有走这个接口，走的/page接口）
+//     * @param type
+//     * @return
+//     */
+//    @GetMapping(value = "/list")
+//    @ApiOperation(value = "根据分类查询")
+//    public Result queryByCategory(Integer type){
+//       List<Category> categorys = categoryService.queryByCategory(type);
+//       return Result.success(categorys);
+//    }
 }

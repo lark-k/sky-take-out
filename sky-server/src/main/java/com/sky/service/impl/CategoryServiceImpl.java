@@ -48,4 +48,15 @@ public class CategoryServiceImpl implements CategoryService {
         category.setUpdateUser(BaseContext.getCurrentId());
         categoryMapper.save(category);
     }
+
+    /**
+     * 根据分类类型查询
+     * @param type
+     * @return
+     */
+    @Override
+    public List<Category> queryByCategory(Integer type,String name) {
+        List<Category> categorys = categoryMapper.queryByCategory(type,name);
+        return categorys;
+    }
 }

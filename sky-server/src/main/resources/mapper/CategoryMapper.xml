@@ -16,4 +16,17 @@
         </where>
         order by create_time DESC
     </select>
+    <select id="queryByCategory" resultType="com.sky.entity.Category">
+        select * from category
+        <where>
+            <if test="name!=null and name!=''">
+                and `name` like concat('%',#{name},'%')
+                and `type` = #{type}
+            </if>
+            <if test="name==null or name==''">
+                and `type`= #{type}
+            </if>
+        </where>
+        order by create_time DESC
+    </select>
 </mapper>

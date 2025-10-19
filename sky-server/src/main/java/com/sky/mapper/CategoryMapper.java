@@ -26,4 +26,11 @@ public interface CategoryMapper {
      * @param category
      */
     void save(Category category);
+
+    /**
+     * 根据分类类型查询
+     * @param type
+     * @return
+     */
+    List<Category> queryByCategory(Integer type,String name);
 }
