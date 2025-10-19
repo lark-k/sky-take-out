@@ -31,4 +31,10 @@ public interface CategoryService {
      * @return
      */
     List<Category> queryByCategory(Integer type,String name);
+
+    /**
+     * 修改分类信息
+     * @param categoryDTO
+     */
+    void update(CategoryDTO categoryDTO);
 }

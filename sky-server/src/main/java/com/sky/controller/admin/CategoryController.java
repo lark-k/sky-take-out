@@ -79,4 +79,16 @@ public class CategoryController {
 //       List<Category> categorys = categoryService.queryByCategory(type);
 //       return Result.success(categorys);
 //    }
+
+    /**
+     * 修改分类
+     * @param categoryDTO
+     * @return
+     */
+    @ApiOperation(value = "修改分类信息")
+    @PutMapping
+    public Result updateCategory(@RequestBody CategoryDTO categoryDTO){
+        categoryService.update(categoryDTO);
+        return Result.success();
+    }
 }

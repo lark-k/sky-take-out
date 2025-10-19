@@ -33,4 +33,10 @@ public interface CategoryMapper {
      * @return
      */
     List<Category> queryByCategory(Integer type,String name);
+
+    /**
+     * 修改分类信息
+     * @param category
+     */
+    void update(Category category);
 }

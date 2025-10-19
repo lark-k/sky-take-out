@@ -59,4 +59,17 @@ public class CategoryServiceImpl implements CategoryService {
         List<Category> categorys = categoryMapper.queryByCategory(type,name);
         return categorys;
     }
+
+    /**
+     * 修改分类信息
+     * @param categoryDTO
+     */
+    @Override
+    public void update(CategoryDTO categoryDTO) {
+        Category category = new Category();
+        BeanUtils.copyProperties(categoryDTO,category); // 将dto转换为JavaBean
+        category.setUpdateTime(LocalDateTime.now());
+        category.setUpdateUser(BaseContext.getCurrentId());
+        categoryMapper.update(category);
+    }
 }

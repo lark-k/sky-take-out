@@ -6,6 +6,38 @@
         insert into category (id, type, name, sort, status, create_time, update_time, create_user, update_user)
         values (null, #{type}, #{name}, #{sort}, #{status}, #{createTime}, #{updateTime}, #{createUser}, #{updateUser})
     </insert>
+    <update id="update">
+        update category
+        <set>
+            <if test="type!=null">
+                `type` = #{type},
+            </if>
+            <if test="name!=null">
+                `name` = #{name},
+            </if>
+            <if test="sort!=null">
+                sort = #{sort},
+            </if>
+            <if test="status!=null">
+                status = #{status},
+            </if>
+            <if test="createTime!=null">
+                create_time = #{createTime},
+            </if>
+            <if test="updateTime!=null">
+                update_time = #{updateTime},
+            </if>
+            <if test="createUser!=null">
+                create_user = #{createUser},
+            </if>
+            <if test="updateUser!=null">
+                update_user = #{updateUser},
+            </if>
+        </set>
+        <where>
+            and id = #{id}
+        </where>
+    </update>
 
     <select id="pageQuery" resultType="com.sky.entity.Category">
         select * from category
