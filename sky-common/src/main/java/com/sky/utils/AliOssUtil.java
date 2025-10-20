@@ -12,7 +12,7 @@ import java.io.ByteArrayInputStream;
 @Data
 @AllArgsConstructor
 @Slf4j
-public class AliOssUtil {
+public class AliOssUtil {       // 用于将文件上传到阿里云OSS中的工具类
 
     private String endpoint;
     private String accessKeyId;
@@ -22,9 +22,9 @@ public class AliOssUtil {
     /**
      * 文件上传
      *
-     * @param bytes
-     * @param objectName
-     * @return
+     * @param bytes     将文件类型MultipartFile转换为bytes类型即可
+     * @param objectName    保存到阿里云OSS中的文件名
+     * @return  文件保存到阿里云的网址（文件地址）
      */
     public String upload(byte[] bytes, String objectName) {
 
@@ -63,6 +63,6 @@ public class AliOssUtil {
 
         log.info("文件上传到:{}", stringBuilder.toString());
 
-        return stringBuilder.toString();
+        return stringBuilder.toString();    // 文件保存到阿里云的网址（文件地址）
     }
 }
