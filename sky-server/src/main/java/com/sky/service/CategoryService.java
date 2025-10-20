@@ -50,4 +50,11 @@ public interface CategoryService {
      * @param id
      */
     void deleteCategory(Long id);
+
+    /**
+     * 增加菜品时，根据类型查询所有菜品/套餐
+     * @param type
+     * @return
+     */
+    List<Category> saveDishByCategory(Integer type);
 }

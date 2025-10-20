@@ -113,4 +113,14 @@ public class CategoryServiceImpl implements CategoryService {
             categoryMapper.delete(id);
         }
     }
+
+    /**
+     * 增加菜品时，根据类型查询所有菜品/套餐
+     * @param type
+     * @return
+     */
+    @Override
+    public List<Category> saveDishByCategory(Integer type) {
+       return categoryMapper.saveDishByCategory(type);
+    }
 }

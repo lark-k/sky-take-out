@@ -66,4 +66,7 @@
         </where>
         order by create_time DESC
     </select>
+    <select id="saveDishByCategory" resultType="com.sky.entity.Category">
+        select * from category where type = #{type}
+    </select>
 </mapper>

@@ -68,17 +68,17 @@ public class CategoryController {
     }
 
 
-//    /**
-//     * 根据分类类型查询      （前端没有走这个接口，走的/page接口）
-//     * @param type
-//     * @return
-//     */
-//    @GetMapping(value = "/list")
-//    @ApiOperation(value = "根据分类查询")
-//    public Result queryByCategory(Integer type){
-//       List<Category> categorys = categoryService.queryByCategory(type);
-//       return Result.success(categorys);
-//    }
+    /**
+     * 根据分类类型查询       该接口在增加菜品，选择菜品分类时会被调用
+     * @param type
+     * @return
+     */
+    @GetMapping(value = "/list")
+    @ApiOperation(value = "根据分类查询")
+    public Result queryByCategory(Integer type){
+       List<Category> categorys = categoryService.saveDishByCategory(type);
+       return Result.success(categorys);
+    }
 
     /**
      * 修改分类

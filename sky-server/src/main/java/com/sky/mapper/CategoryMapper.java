@@ -45,4 +45,12 @@ public interface CategoryMapper {
     void update(Category category);
 
     void delete(Long id);
+
+
+    /**
+     * 增加菜品时，根据类型查询所有菜品/套餐
+     * @param type
+     * @return
+     */
+    List<Category> saveDishByCategory(Integer type);
 }
