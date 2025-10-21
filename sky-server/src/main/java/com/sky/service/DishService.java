@@ -51,4 +51,11 @@ public interface DishService {
      * @param dish
      */
     void setDishStatus(Dish dish);
+
+    /**
+     * 根据分类id查找菜品
+     * @param categoryId
+     * @return
+     */
+    List<Dish> getByCategoryId(Long categoryId);
 }
