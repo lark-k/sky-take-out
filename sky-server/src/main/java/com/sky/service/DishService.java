@@ -1,6 +1,10 @@
 package com.sky.service;
 
 import com.sky.dto.DishDTO;
+import com.sky.dto.DishPageQueryDTO;
+import com.sky.vo.DishVO;
+
+import java.util.List;
 
 /**
  * @Author 梁科
@@ -14,4 +18,11 @@ public interface DishService {
      * @param dishDTO
      */
     void saveDishAndFlavor(DishDTO dishDTO);
+
+    /**
+     * 菜品分页查询
+     * @param dishPageQueryDTO
+     * @return
+     */
+    List<DishVO> pageQuery(DishPageQueryDTO dishPageQueryDTO);
 }

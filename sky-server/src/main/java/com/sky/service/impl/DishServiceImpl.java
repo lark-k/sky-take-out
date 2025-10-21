@@ -1,11 +1,13 @@
 package com.sky.service.impl;
 
 import com.sky.dto.DishDTO;
+import com.sky.dto.DishPageQueryDTO;
 import com.sky.entity.Dish;
 import com.sky.entity.DishFlavor;
 import com.sky.mapper.DishFlavorMapper;
 import com.sky.mapper.DishMapper;
 import com.sky.service.DishService;
+import com.sky.vo.DishVO;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -41,7 +43,7 @@ public class DishServiceImpl implements DishService {
             便于插入菜品口味表时设置该口味对应的dish_id
          */
         Long dishId = dish.getId();
-        // 获取前端传来的多种口味
+        // 获取前端传来的多种口味8
         List<DishFlavor> flavors = dishDTO.getFlavors();
         if(flavors != null && flavors.size() > 0){  // 菜品口味不为空时向口味表批量增加数据
             // 批量向菜品口味表中插入多条数据
@@ -51,4 +53,17 @@ public class DishServiceImpl implements DishService {
             dishFlavorMapper.batchInsert(flavors);  // 将口味集合通过数据库批量插入
         }
     }
+
+    /**
+     * 菜品分页查询
+     * @param dishPageQueryDTO
+     * @return
+     */
+    @Override
+    public List<DishVO> pageQuery(DishPageQueryDTO dishPageQueryDTO) {
+        // 由于dish表中没有categoryName，所以要根据categoryId查找category表获得categoryName
+        List<DishVO> dishes = dishMapper.pageQuery(dishPageQueryDTO);
+        return dishes;
+    }
+
 }

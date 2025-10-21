@@ -5,13 +5,33 @@
     <!--useGeneratedKeys="true" keyProperty="id" 插入菜品后将主键id返回给id属性，
     便于插入菜品口味表时设置该口味对应的dish_id-->
     <insert id="insert" useGeneratedKeys="true" keyProperty="id">
-        insert into dish (id, name, category_id, price, image, description, status, create_time, update_time, create_user, update_user)
-        values (null,#{name},#{categoryId},#{price},#{image},#{description},#{status},#{createTime},#{updateTime},#{createUser},#{updateUser})
+        insert into dish (id, name, category_id, price, image, description, status, create_time, update_time,
+                          create_user, update_user)
+        values (null, #{name}, #{categoryId}, #{price}, #{image}, #{description}, #{status}, #{createTime},
+                #{updateTime}, #{createUser}, #{updateUser})
     </insert>
 
     <select id="isExistDish" resultType="java.lang.Integer">
         select count(id)
         from dish
         where category_id = #{categoryId}
+    </select>
+    <select id="pageQuery" resultType="com.sky.vo.DishVO">
+        select dish.id,dish.name,category_id,price,image,description,dish.status,dish.update_time,category.name as
+        categoryName from dish left join category on dish.category_id = category.id
+        <where>
+            <if test="name!=null and name!=''">
+                and dish.name like concat('%',#{name},'%')
+            </if>
+            <!--注意：如果status传入的是数值类型，则不需要判断是否为空串，只需要判断是否为null即可-->
+            <if test="status!=null">
+                and dish.status = #{status}
+            </if>
+            <!--注意：如果categoryId传入的是数值类型，则不需要判断是否为空串，只需要判断是否为null即可-->
+            <if test="categoryId!=null">
+                and dish.category_id = #{categoryId}
+            </if>
+        </where>
+        order by dish.create_time DESC
     </select>
 </mapper>

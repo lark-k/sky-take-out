@@ -1,16 +1,20 @@
 package com.sky.controller.admin;
 
+import com.github.pagehelper.PageHelper;
+import com.github.pagehelper.PageInfo;
 import com.sky.dto.DishDTO;
+import com.sky.dto.DishPageQueryDTO;
+import com.sky.result.PageResult;
 import com.sky.result.Result;
 import com.sky.service.DishService;
+import com.sky.vo.DishVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
+import java.util.List;
 
 /**
  * @Author 梁科
@@ -20,6 +24,7 @@ import javax.annotation.Resource;
 @Api(tags = "菜品相关接口")
 @RestController
 @RequestMapping(value = "/admin/dish")
+@Slf4j
 public class DishController {
     @Resource
     DishService dishService;
@@ -35,5 +40,24 @@ public class DishController {
     public Result saveDishAndFlavor(@RequestBody DishDTO dishDTO) {
         dishService.saveDishAndFlavor(dishDTO);
         return Result.success();
+    }
+
+    /**
+     * 菜品分页查询
+     * @param dishPageQueryDTO
+     * @return
+     */
+    @GetMapping(value = "/page")
+    @ApiOperation("菜品分页查询")
+    public Result<PageResult> dishPageQuery(DishPageQueryDTO dishPageQueryDTO){
+        log.info("dishPageQueryDTO = {}",dishPageQueryDTO);
+        // 开始分页
+        PageHelper.startPage(dishPageQueryDTO.getPage(),dishPageQueryDTO.getPageSize());
+        // 以下sql查询后会自动完成分页
+        List<DishVO> dishes = dishService.pageQuery(dishPageQueryDTO);
+        PageInfo<DishVO> dishVOPageInfo = new PageInfo<>(dishes);
+        PageResult pageResult = new PageResult(dishVOPageInfo.getTotal(), dishVOPageInfo.getList());
+        log.info("pageResult = {}",pageResult);
+        return Result.success(pageResult);
     }
 }
