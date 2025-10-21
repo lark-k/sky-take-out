@@ -4,6 +4,7 @@ import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import com.sky.dto.DishDTO;
 import com.sky.dto.DishPageQueryDTO;
+import com.sky.entity.Dish;
 import com.sky.result.PageResult;
 import com.sky.result.Result;
 import com.sky.service.DishService;
@@ -97,6 +98,16 @@ public class DishController {
     @PutMapping
     public Result updateDishWithFlavor(@RequestBody DishDTO dishDTO){
         dishService.updateDishWithFlavor(dishDTO);
+        return Result.success();
+    }
+
+    @ApiOperation(value = "修改菜品状态")
+    @PostMapping(value = "/status/{status}")
+    public Result setDishStatus(@PathVariable(value = "status") Integer status,Long id){
+        Dish dish = new Dish();
+        dish.setStatus(status);
+        dish.setId(id);
+        dishService.setDishStatus(dish);
         return Result.success();
     }
 }

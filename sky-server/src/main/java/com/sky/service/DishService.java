@@ -2,6 +2,7 @@ package com.sky.service;
 
 import com.sky.dto.DishDTO;
 import com.sky.dto.DishPageQueryDTO;
+import com.sky.entity.Dish;
 import com.sky.vo.DishVO;
 
 import java.util.List;
@@ -44,4 +45,10 @@ public interface DishService {
      * @param dishDTO
      */
     void updateDishWithFlavor(DishDTO dishDTO);
+
+    /**
+     * 修改菜品是否起售
+     * @param dish
+     */
+    void setDishStatus(Dish dish);
 }

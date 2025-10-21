@@ -136,4 +136,13 @@ public class DishServiceImpl implements DishService {
         }
         dishFlavorMapper.batchInsert(flavors);
     }
+
+    /**
+     * 设置菜品是否起售
+     * @param dish
+     */
+    @Override
+    public void setDishStatus(Dish dish) {
+        dishMapper.update(dish);
+    }
 }
