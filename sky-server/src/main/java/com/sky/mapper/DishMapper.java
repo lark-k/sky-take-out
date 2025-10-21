@@ -45,4 +45,11 @@ public interface DishMapper {
     List<Dish> getById(List<Long> ids);
 
     void delete(List<Long> ids);
+
+    /**
+     * 根据菜品id查找菜品数据，用于更新菜品时的信息回显（涉及级联查询）
+     * @param id
+     * @return
+     */
+    DishVO queryDishVO(Long id);
 }

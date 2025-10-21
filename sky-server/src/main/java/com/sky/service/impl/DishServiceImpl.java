@@ -99,4 +99,16 @@ public class DishServiceImpl implements DishService {
         // 4. 菜品删除后，对应的口味表中的数据也要删除
         dishFlavorMapper.delete(ids);
     }
+
+    /**
+     * 根据菜品id查找菜品信息
+     * @param id
+     * @return
+     */
+    @Override
+    public DishVO getById(Long id) {
+        // 由于菜品表中没有口味信息，所以查询涉及级联查询
+        DishVO dishVO = dishMapper.queryDishVO(id);
+        return dishVO;
+    }
 }

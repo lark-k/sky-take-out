@@ -74,4 +74,16 @@ public class DishController {
         dishService.batchDelete(ids);
         return Result.success();
     }
+
+    /**
+     * 根据id查询菜品数据
+     * @param id
+     * @return
+     */
+    @GetMapping(value = "/{id}")
+    @ApiOperation(value = "根据id查询菜品数据")
+    public Result<DishVO> getById(@PathVariable(value = "id") Long id){
+        DishVO dishVO = dishService.getById(id);
+        return Result.success(dishVO);
+    }
 }

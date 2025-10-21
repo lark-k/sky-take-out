@@ -46,4 +46,17 @@
             #{id}
         </foreach>
     </select>
+                    <!--涉及级联查询-->
+    <resultMap id="myResultMap" type="com.sky.vo.DishVO">
+        <collection property="flavors" ofType="com.sky.entity.DishFlavor" column="id"
+                    select="com.sky.mapper.DishFlavorMapper.getByDishId">
+
+        </collection>
+    </resultMap>
+    <select id="queryDishVO" resultMap="myResultMap">
+        select *
+        from dish
+        where id = #{id}
+    </select>
+
 </mapper>

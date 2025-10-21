@@ -31,4 +31,11 @@ public interface DishService {
      * @param ids
      */
     void batchDelete(List<Long> ids);
+
+    /**
+     * 根据菜品id查找菜品数据
+     * @param id
+     * @return
+     */
+    DishVO getById(Long id);
 }
