@@ -84,6 +84,19 @@ public class DishController {
     @ApiOperation(value = "根据id查询菜品数据")
     public Result<DishVO> getById(@PathVariable(value = "id") Long id){
         DishVO dishVO = dishService.getById(id);
+        dishVO.setId(id);
+        log.info("dishVO = {}",dishVO);
         return Result.success(dishVO);
+    }
+
+    /**
+     * 更新菜品和口味信息
+     * @return
+     */
+    @ApiOperation(value = "更新菜品和口味信息")
+    @PutMapping
+    public Result updateDishWithFlavor(@RequestBody DishDTO dishDTO){
+        dishService.updateDishWithFlavor(dishDTO);
+        return Result.success();
     }
 }

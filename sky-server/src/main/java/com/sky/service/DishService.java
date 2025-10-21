@@ -38,4 +38,10 @@ public interface DishService {
      * @return
      */
     DishVO getById(Long id);
+
+    /**
+     * 更新菜品和口味信息
+     * @param dishDTO
+     */
+    void updateDishWithFlavor(DishDTO dishDTO);
 }

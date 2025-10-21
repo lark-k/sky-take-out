@@ -52,4 +52,11 @@ public interface DishMapper {
      * @return
      */
     DishVO queryDishVO(Long id);
+
+    /**
+     * 更新菜品信息
+     * @param dish
+     */
+    @AutoFill(OperationType.UPDATE)
+    void update(Dish dish);
 }

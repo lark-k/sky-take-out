@@ -17,6 +17,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -110,5 +111,29 @@ public class DishServiceImpl implements DishService {
         // 由于菜品表中没有口味信息，所以查询涉及级联查询
         DishVO dishVO = dishMapper.queryDishVO(id);
         return dishVO;
+    }
+
+    /**
+     * 更新菜品和口味信息
+     * @param dishDTO
+     */
+    @Override
+    @Transactional      // 多张表操作，增加事务管理
+    public void updateDishWithFlavor(DishDTO dishDTO) {
+        Dish dish = new Dish();
+        BeanUtils.copyProperties(dishDTO,dish);
+        // 1. 更新菜品基本信息
+        dishMapper.update(dish);
+        // 2. 更新口味信息（先将菜品口味删除，然后再增加新的菜品口味信息即可）
+        List<Long> id = new ArrayList<>();
+        id.add(dishDTO.getId());
+        dishFlavorMapper.delete(id);
+        List<DishFlavor> flavors = dishDTO.getFlavors();
+        if (flavors != null && flavors.size() >0) {
+            for (DishFlavor flavor : flavors) {
+                flavor.setDishId(dishDTO.getId());
+            }
+        }
+        dishFlavorMapper.batchInsert(flavors);
     }
 }
