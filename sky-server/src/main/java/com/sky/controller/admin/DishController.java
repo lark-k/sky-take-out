@@ -60,4 +60,18 @@ public class DishController {
         log.info("pageResult = {}",pageResult);
         return Result.success(pageResult);
     }
+
+    /**
+     * 批量删除菜品
+     * @param ids
+     * @return
+     */
+    @DeleteMapping
+    @ApiOperation(value = "批量删除菜品")
+    // @RequestParam(value = "ids") List<Long> ids 该注解可以将前端传来的字符串ids转换为集合ids
+    public Result batchDeleteDish(@RequestParam(value = "ids") List<Long> ids){
+        log.info("ids = {}",ids);
+        dishService.batchDelete(ids);
+        return Result.success();
+    }
 }

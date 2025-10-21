@@ -36,4 +36,13 @@ public interface DishMapper {
      * @return
      */
     List<DishVO> pageQuery(DishPageQueryDTO dishPageQueryDTO);
+
+    /**
+     * 根据id查找菜品
+     * @param ids
+     * @return
+     */
+    List<Dish> getById(List<Long> ids);
+
+    void delete(List<Long> ids);
 }

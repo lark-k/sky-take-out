@@ -25,4 +25,10 @@ public interface DishService {
      * @return
      */
     List<DishVO> pageQuery(DishPageQueryDTO dishPageQueryDTO);
+
+    /**
+     * 批量删除菜品
+     * @param ids
+     */
+    void batchDelete(List<Long> ids);
 }

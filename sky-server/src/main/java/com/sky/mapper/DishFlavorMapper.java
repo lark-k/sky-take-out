@@ -18,4 +18,6 @@ public interface DishFlavorMapper {
      * @param flavors
      */
     void batchInsert(List<DishFlavor> flavors);
+
+    void delete(List<Long> ids);
 }

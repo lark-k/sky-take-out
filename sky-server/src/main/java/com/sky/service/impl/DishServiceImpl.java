@@ -1,11 +1,15 @@
 package com.sky.service.impl;
 
+import com.sky.constant.MessageConstant;
 import com.sky.dto.DishDTO;
 import com.sky.dto.DishPageQueryDTO;
 import com.sky.entity.Dish;
 import com.sky.entity.DishFlavor;
+import com.sky.entity.Setmeal;
+import com.sky.exception.DeletionNotAllowedException;
 import com.sky.mapper.DishFlavorMapper;
 import com.sky.mapper.DishMapper;
+import com.sky.mapper.SetmealDishMapper;
 import com.sky.service.DishService;
 import com.sky.vo.DishVO;
 import org.springframework.beans.BeanUtils;
@@ -26,6 +30,8 @@ public class DishServiceImpl implements DishService {
     DishMapper dishMapper;
     @Resource
     DishFlavorMapper dishFlavorMapper;
+    @Resource
+    SetmealDishMapper setmealDishMapper;
     /**
      * 新增菜品和口味
      * @param dishDTO
@@ -66,4 +72,31 @@ public class DishServiceImpl implements DishService {
         return dishes;
     }
 
+    /**
+     * 批量删除菜品
+     * @param ids
+     */
+    @Override
+    @Transactional      // 涉及多张表的操作，需要开启事务
+    public void batchDelete(List<Long> ids) {
+        // 0. 可以单条删除也可以批量删除
+        // 1. 正在售卖的菜品不允许删除
+        List<Dish> dishes = dishMapper.getById(ids);
+        if(dishes.size() > 0 && dishes != null) {
+            for (Dish dish : dishes) {
+                if (dish.getStatus() == 1){ // 正在售卖的菜品不允许删除
+                    throw new DeletionNotAllowedException(MessageConstant.DISH_ON_SALE);
+                }
+            }
+        }
+        // 2. 关联套餐的菜品不允许删除
+        List<Long> setmealsId = setmealDishMapper.getByDishId(ids);
+        if(setmealsId != null && setmealsId.size() > 0){   // 菜品关联套餐，不允许删除
+            throw new DeletionNotAllowedException(MessageConstant.DISH_BE_RELATED_BY_SETMEAL);
+        }
+        // 3. 删除菜品
+        dishMapper.delete(ids);
+        // 4. 菜品删除后，对应的口味表中的数据也要删除
+        dishFlavorMapper.delete(ids);
+    }
 }

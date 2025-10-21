@@ -10,6 +10,12 @@
         values (null, #{name}, #{categoryId}, #{price}, #{image}, #{description}, #{status}, #{createTime},
                 #{updateTime}, #{createUser}, #{updateUser})
     </insert>
+    <delete id="delete">
+        delete from dish where id in
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
 
     <select id="isExistDish" resultType="java.lang.Integer">
         select count(id)
@@ -33,5 +39,11 @@
             </if>
         </where>
         order by dish.create_time DESC
+    </select>
+    <select id="getById" resultType="com.sky.entity.Dish">
+        select * from dish where id in
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
     </select>
 </mapper>
