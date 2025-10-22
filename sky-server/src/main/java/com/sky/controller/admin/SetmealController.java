@@ -1,14 +1,12 @@
 package com.sky.controller.admin;
 
+import com.sky.dto.SetmealDTO;
 import com.sky.result.Result;
 import com.sky.service.SetmealService;
 import com.sky.vo.SetmealVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
 
@@ -34,5 +32,16 @@ public class SetmealController {
     public Result<SetmealVO> getById(@PathVariable(value = "id") Long id) {
         SetmealVO setmealVO = setMealService.getById(id);
         return Result.success(setmealVO);
+    }
+
+    /**
+     * 增加套餐信息
+     * @return
+     */
+    @PostMapping
+    @ApiOperation(value = "增加套餐")
+    public Result saveSetMeal(@RequestBody SetmealDTO setmealDTO){
+        setMealService.saveSetMeal(setmealDTO);
+        return Result.success();
     }
 }

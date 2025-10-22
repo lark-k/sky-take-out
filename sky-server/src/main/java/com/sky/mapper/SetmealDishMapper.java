@@ -27,4 +27,10 @@ public interface SetmealDishMapper {
      */
     @Select(value = "select * from setmeal_dish where setmeal_id = #{setmealId}")
     List<SetmealDish> getBySetmealId(Long setmealId);
+
+    /**
+     * 批量增加SetmealDish表（菜品表与套餐表的关联表）
+     * @param setmealDishes
+     */
+    void batchAdd(List<SetmealDish> setmealDishes);
 }
