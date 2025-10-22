@@ -37,4 +37,11 @@ public interface SetmealService {
      * 修改套餐信息
      */
     void updateSetMeal(SetmealDTO setmealDTO);
+
+    /**
+     * 修改套餐售卖状态
+     * @param id
+     * @param status
+     */
+    void updateStatus(Long id, Integer status);
 }

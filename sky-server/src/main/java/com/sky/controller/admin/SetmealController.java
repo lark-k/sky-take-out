@@ -14,6 +14,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
+import javax.validation.Valid;
 import java.util.List;
 
 /**
@@ -80,6 +81,19 @@ public class SetmealController {
     public Result updateSetmeal(@RequestBody SetmealDTO setmealDTO){
         log.info("setmealDTO = {}",setmealDTO);
         setMealService.updateSetMeal(setmealDTO);
+        return Result.success();
+    }
+
+    /**
+     * 修改套餐售卖状态
+     * @param status
+     * @param id
+     * @return
+     */
+    @ApiOperation(value = "修改套餐状态")
+    @PostMapping(value = "/status/{status}")
+    public Result updateStatus(@PathVariable(value = "status") Integer status,Long id){
+        setMealService.updateStatus(id,status);
         return Result.success();
     }
 }

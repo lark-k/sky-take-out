@@ -95,4 +95,17 @@ public class SetmealServiceImpl implements SetmealService {
         }
         setmealDishMapper.batchAdd(setmealDishes);
     }
+
+    /**
+     * 修改套餐售卖状态
+     * @param id
+     * @param status
+     */
+    @Override
+    public void updateStatus(Long id, Integer status) {
+        Setmeal setmeal = new Setmeal();
+        setmeal.setId(id);
+        setmeal.setStatus(status);
+        setmealMapper.update(setmeal);
+    }
 }
