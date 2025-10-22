@@ -32,4 +32,9 @@ public interface SetmealService {
      * @return
      */
     List<SetmealVO> pageQuery(SetmealPageQueryDTO setmealPageQueryDTO);
+
+    /**
+     * 修改套餐信息
+     */
+    void updateSetMeal(SetmealDTO setmealDTO);
 }

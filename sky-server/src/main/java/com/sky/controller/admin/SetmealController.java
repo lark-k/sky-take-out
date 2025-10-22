@@ -10,6 +10,7 @@ import com.sky.service.SetmealService;
 import com.sky.vo.SetmealVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
@@ -23,6 +24,7 @@ import java.util.List;
 @Api(tags = "套餐相关接口")
 @RestController
 @RequestMapping(value = "/admin/setmeal")
+@Slf4j
 public class SetmealController {
     @Resource
     private SetmealService setMealService;
@@ -66,5 +68,18 @@ public class SetmealController {
         PageInfo<SetmealVO> setmealVOPageInfo = new PageInfo<>(setmealVO);
         PageResult pageResult = new PageResult(setmealVOPageInfo.getTotal(), setmealVOPageInfo.getList());
         return Result.success(pageResult);
+    }
+
+    /**
+     * 修改套餐
+     * @param setmealDTO
+     * @return
+     */
+    @ApiOperation(value = "修改套餐信息")
+    @PutMapping
+    public Result updateSetmeal(@RequestBody SetmealDTO setmealDTO){
+        log.info("setmealDTO = {}",setmealDTO);
+        setMealService.updateSetMeal(setmealDTO);
+        return Result.success();
     }
 }

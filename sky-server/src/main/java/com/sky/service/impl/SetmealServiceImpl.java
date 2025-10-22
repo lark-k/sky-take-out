@@ -11,6 +11,7 @@ import com.sky.service.SetmealService;
 import com.sky.vo.SetmealVO;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
 import java.util.List;
@@ -72,5 +73,26 @@ public class SetmealServiceImpl implements SetmealService {
     public List<SetmealVO> pageQuery(SetmealPageQueryDTO setmealPageQueryDTO) {
         List<SetmealVO> setmeals = setmealMapper.pageQuery(setmealPageQueryDTO);
         return setmeals;
+    }
+
+    /**
+     * 修改套餐信息
+     * @param setmealDTO
+     */
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public void updateSetMeal(SetmealDTO setmealDTO) {
+        Setmeal setmeal = new Setmeal();
+        // 将dto转换为JavaBean
+        BeanUtils.copyProperties(setmealDTO,setmeal);
+        // 1. 修改套餐表
+        setmealMapper.update(setmeal);
+        // 2. 修改套餐菜品关系表(先删除原来关系表中对应的数据，然后再重新增加关系即可，可以避免修改套餐时增加删除修改等复杂逻辑)
+        List<SetmealDish> setmealDishes = setmealDTO.getSetmealDishes();
+        setmealDishMapper.deleteBySetmealId(setmealDTO.getId());
+        for (SetmealDish setmealDish : setmealDishes) {
+            setmealDish.setSetmealId(setmealDTO.getId());
+        }
+        setmealDishMapper.batchAdd(setmealDishes);
     }
 }
