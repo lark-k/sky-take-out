@@ -8,4 +8,15 @@
         from setmeal
         where category_id = #{categoryId}
     </select>
+
+    <resultMap id="getSetmealVo" type="com.sky.vo.SetmealVO">
+        <id column="id" property="id"></id>
+        <collection property="setmealDishes" ofType="com.sky.entity.SetmealDish" column="id"
+                    select="com.sky.mapper.SetmealDishMapper.getBySetmealId"></collection>
+    </resultMap>
+    <select id="getById" resultMap="getSetmealVo">
+        select *
+        from setmeal
+        where id = #{id}
+    </select>
 </mapper>

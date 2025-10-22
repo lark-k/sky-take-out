@@ -69,4 +69,7 @@
     <select id="saveDishByCategory" resultType="com.sky.entity.Category">
         select * from category where type = #{type}
     </select>
+    <select id="getCategoryNameById" resultType="java.lang.String">
+        select name from category where id = #{categoryId}
+    </select>
 </mapper>

@@ -1,5 +1,6 @@
 package com.sky.mapper;
 
+import com.sky.vo.SetmealVO;
 import org.apache.ibatis.annotations.Mapper;
 
 /**
@@ -15,4 +16,11 @@ public interface SetmealMapper {
      * @return
      */
     Integer isExistSetmeal(Long categoryId);
+
+    /**
+     * 根据id查询套餐
+     * @param id
+     * @return
+     */
+    SetmealVO getById(Long id);
 }

@@ -53,4 +53,11 @@ public interface CategoryMapper {
      * @return
      */
     List<Category> saveDishByCategory(Integer type);
+
+    /**
+     * 根据分类id查找分类name
+     * @param categoryId
+     * @return
+     */
+    String getCategoryNameById(Long categoryId);
 }
