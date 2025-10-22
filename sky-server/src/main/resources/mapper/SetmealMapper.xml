@@ -40,6 +40,12 @@
             and id = #{id}
         </where>
     </update>
+    <delete id="delete">
+        delete from setmeal where id in
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
 
     <select id="isExistSetmeal" resultType="java.lang.Integer">
         select count(id)
@@ -73,5 +79,13 @@
                 and setmeal.status = #{status}
             </if>
         </where>
+    </select>
+    <select id="batchQuery" resultType="com.sky.entity.Setmeal">
+        select *
+        from setmeal
+        where id in
+        <foreach collection="ids" separator="," item="id" open="(" close=")">
+        #{id}
+        </foreach>
     </select>
 </mapper>

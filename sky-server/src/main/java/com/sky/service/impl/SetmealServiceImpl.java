@@ -1,9 +1,11 @@
 package com.sky.service.impl;
 
+import com.sky.constant.MessageConstant;
 import com.sky.dto.SetmealDTO;
 import com.sky.dto.SetmealPageQueryDTO;
 import com.sky.entity.Setmeal;
 import com.sky.entity.SetmealDish;
+import com.sky.exception.DeletionNotAllowedException;
 import com.sky.mapper.CategoryMapper;
 import com.sky.mapper.SetmealDishMapper;
 import com.sky.mapper.SetmealMapper;
@@ -32,6 +34,7 @@ public class SetmealServiceImpl implements SetmealService {
 
     /**
      * 根据id查询套餐
+     *
      * @param id
      * @return
      */
@@ -45,13 +48,14 @@ public class SetmealServiceImpl implements SetmealService {
 
     /**
      * 新增套餐
+     *
      * @param setmealDTO
      */
     @Override
     public void saveSetMeal(SetmealDTO setmealDTO) {
         Setmeal setmeal = new Setmeal();
         // 将dto转换为JavaBean
-        BeanUtils.copyProperties(setmealDTO,setmeal);
+        BeanUtils.copyProperties(setmealDTO, setmeal);
         // 1. 保存套餐信息(id自增后返回，用于关联菜品表)
         setmealMapper.save(setmeal);
         Long setMealId = setmeal.getId();
@@ -66,6 +70,7 @@ public class SetmealServiceImpl implements SetmealService {
 
     /**
      * 分页查询套餐信息
+     *
      * @param setmealPageQueryDTO
      * @return
      */
@@ -77,6 +82,7 @@ public class SetmealServiceImpl implements SetmealService {
 
     /**
      * 修改套餐信息
+     *
      * @param setmealDTO
      */
     @Override
@@ -84,7 +90,7 @@ public class SetmealServiceImpl implements SetmealService {
     public void updateSetMeal(SetmealDTO setmealDTO) {
         Setmeal setmeal = new Setmeal();
         // 将dto转换为JavaBean
-        BeanUtils.copyProperties(setmealDTO,setmeal);
+        BeanUtils.copyProperties(setmealDTO, setmeal);
         // 1. 修改套餐表
         setmealMapper.update(setmeal);
         // 2. 修改套餐菜品关系表(先删除原来关系表中对应的数据，然后再重新增加关系即可，可以避免修改套餐时增加删除修改等复杂逻辑)
@@ -98,6 +104,7 @@ public class SetmealServiceImpl implements SetmealService {
 
     /**
      * 修改套餐售卖状态
+     *
      * @param id
      * @param status
      */
@@ -107,5 +114,27 @@ public class SetmealServiceImpl implements SetmealService {
         setmeal.setId(id);
         setmeal.setStatus(status);
         setmealMapper.update(setmeal);
+    }
+
+    /**
+     * 批量/单个删除套餐
+     *
+     * @param ids
+     */
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public void deleteSetmeal(List<Long> ids) {
+        // 1. 可以删除1个套餐，也可以批量删除多个套餐
+        // 2. 正在售卖的套餐不能删除
+        List<Setmeal> setmeals = setmealMapper.batchQuery(ids);
+        for (Setmeal setmeal : setmeals) {
+            if (setmeal.getStatus() == 1) {
+                throw new DeletionNotAllowedException(MessageConstant.SETMEAL_ON_SALE);
+            }
+        }
+        // 3. 删除套餐表
+        setmealMapper.delete(ids);
+        // 4. 删除套餐后，与该套餐关联的套餐菜品关系表中对应的数据也要删除
+        setmealDishMapper.delete(ids);
     }
 }

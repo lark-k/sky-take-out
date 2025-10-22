@@ -1,8 +1,6 @@
 package com.sky.mapper;
 
-import com.sky.dto.SetmealPageQueryDTO;
 import com.sky.entity.SetmealDish;
-import com.sky.vo.SetmealVO;
 import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
@@ -43,4 +41,10 @@ public interface SetmealDishMapper {
      */
     @Delete(value = "delete from setmeal_dish where setmeal_id = #{id}")
     void deleteBySetmealId(Long id);
+
+    /**
+     * 批量删除菜品套餐关系表
+     * @param setmealIds
+     */
+    void delete(List<Long> setmealIds);
 }

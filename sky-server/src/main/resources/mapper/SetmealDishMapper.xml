@@ -9,6 +9,12 @@
             (#{setmealDish.setmealId},#{setmealDish.dishId},#{setmealDish.name},#{setmealDish.price},#{setmealDish.copies})
         </foreach>
     </insert>
+    <delete id="delete">
+        delete from setmeal_dish where setmeal_id in
+        <foreach collection="setmealIds" open="(" close=")" separator="," item="setmealId">
+            #{setmealId}
+        </foreach>
+    </delete>
 
     <select id="getByDishId" resultType="Long">
         select setmeal_id from setmeal_dish where dish_id in

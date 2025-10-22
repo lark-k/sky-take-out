@@ -50,4 +50,17 @@ public interface SetmealMapper {
      */
     @AutoFill(OperationType.UPDATE)
     void update(Setmeal setmeal);
+
+    /**
+     * 批量查找套餐
+     * @param ids
+     * @return
+     */
+    List<Setmeal> batchQuery(List<Long> ids);
+
+    /**
+     * 批量删除套餐
+     * @param ids
+     */
+    void delete(List<Long> ids);
 }

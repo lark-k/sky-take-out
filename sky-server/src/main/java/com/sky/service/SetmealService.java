@@ -44,4 +44,10 @@ public interface SetmealService {
      * @param status
      */
     void updateStatus(Long id, Integer status);
+
+    /**
+     * 批量/单个删除套餐
+     * @param ids
+     */
+    void deleteSetmeal(List<Long> ids);
 }
