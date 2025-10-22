@@ -1,7 +1,10 @@
 package com.sky.service;
 
 import com.sky.dto.SetmealDTO;
+import com.sky.dto.SetmealPageQueryDTO;
 import com.sky.vo.SetmealVO;
+
+import java.util.List;
 
 /**
  * @Author 梁科
@@ -22,4 +25,11 @@ public interface SetmealService {
      * @param setmealDTO
      */
     void saveSetMeal(SetmealDTO setmealDTO);
+
+    /**
+     * 分页查询套餐信息
+     * @param setmealPageQueryDTO
+     * @return
+     */
+    List<SetmealVO> pageQuery(SetmealPageQueryDTO setmealPageQueryDTO);
 }

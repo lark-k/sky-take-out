@@ -25,4 +25,21 @@
         from setmeal
         where id = #{id}
     </select>
+    <select id="pageQuery" resultType="com.sky.vo.SetmealVO">
+        select
+        setmeal.id,category_id,setmeal.name,price,setmeal.status,description,image,setmeal.update_time,category.name as
+        categoryName from setmeal left join category on
+        setmeal.category_id = category.id
+        <where>
+            <if test="name!=null and name!=''">
+                and setmeal.name like concat('%',#{name},'%')
+            </if>
+            <if test="categoryId!=null">
+                and category_id = #{categoryId}
+            </if>
+            <if test="status!=null">
+                and setmeal.status = #{status}
+            </if>
+        </where>
+    </select>
 </mapper>

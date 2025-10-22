@@ -1,10 +1,13 @@
 package com.sky.mapper;
 
 import com.sky.annotation.AutoFill;
+import com.sky.dto.SetmealPageQueryDTO;
 import com.sky.entity.Setmeal;
 import com.sky.enumeration.OperationType;
 import com.sky.vo.SetmealVO;
 import org.apache.ibatis.annotations.Mapper;
+
+import java.util.List;
 
 /**
  * @Author 梁科
@@ -33,4 +36,11 @@ public interface SetmealMapper {
      */
     @AutoFill(OperationType.INSERT)
     void save(Setmeal setmeal);
+
+    /**
+     * 条件分页查询
+     * @param setmealPageQueryDTO
+     * @return
+     */
+    List<SetmealVO> pageQuery(SetmealPageQueryDTO setmealPageQueryDTO);
 }

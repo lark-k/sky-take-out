@@ -1,6 +1,7 @@
 package com.sky.service.impl;
 
 import com.sky.dto.SetmealDTO;
+import com.sky.dto.SetmealPageQueryDTO;
 import com.sky.entity.Setmeal;
 import com.sky.entity.SetmealDish;
 import com.sky.mapper.CategoryMapper;
@@ -60,5 +61,16 @@ public class SetmealServiceImpl implements SetmealService {
             setmealDish.setSetmealId(setMealId);
         }
         setmealDishMapper.batchAdd(setmealDishes);
+    }
+
+    /**
+     * 分页查询套餐信息
+     * @param setmealPageQueryDTO
+     * @return
+     */
+    @Override
+    public List<SetmealVO> pageQuery(SetmealPageQueryDTO setmealPageQueryDTO) {
+        List<SetmealVO> setmeals = setmealMapper.pageQuery(setmealPageQueryDTO);
+        return setmeals;
     }
 }

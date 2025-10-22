@@ -1,6 +1,10 @@
 package com.sky.controller.admin;
 
+import com.github.pagehelper.PageHelper;
+import com.github.pagehelper.PageInfo;
 import com.sky.dto.SetmealDTO;
+import com.sky.dto.SetmealPageQueryDTO;
+import com.sky.result.PageResult;
 import com.sky.result.Result;
 import com.sky.service.SetmealService;
 import com.sky.vo.SetmealVO;
@@ -9,6 +13,7 @@ import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
+import java.util.List;
 
 /**
  * @Author 梁科
@@ -43,5 +48,23 @@ public class SetmealController {
     public Result saveSetMeal(@RequestBody SetmealDTO setmealDTO){
         setMealService.saveSetMeal(setmealDTO);
         return Result.success();
+    }
+
+
+    /**
+     * 分页查询套餐信息
+     * @param setmealPageQueryDTO
+     * @return
+     */
+    @ApiOperation(value = "分页查询套餐信息")
+    @GetMapping(value = "/page")
+    public Result<PageResult> pageQuerySetmeal(SetmealPageQueryDTO setmealPageQueryDTO){
+        // 开始分页
+        PageHelper.startPage(setmealPageQueryDTO.getPage(), setmealPageQueryDTO.getPageSize());
+        // 分页查询
+        List<SetmealVO> setmealVO = setMealService.pageQuery(setmealPageQueryDTO);
+        PageInfo<SetmealVO> setmealVOPageInfo = new PageInfo<>(setmealVO);
+        PageResult pageResult = new PageResult(setmealVOPageInfo.getTotal(), setmealVOPageInfo.getList());
+        return Result.success(pageResult);
     }
 }
