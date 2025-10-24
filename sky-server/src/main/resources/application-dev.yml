@@ -10,4 +10,8 @@ sky:
     endpoint: oss-cn-hangzhou.aliyuncs.com
     bucketName: lk-sky-take-out-15634299078
     accessKeyId: LTAI5tL3oVCYLn4EvdjtYvxs
-    accessKeySecret:  ns61VRwdwYf8spqpdlUuzwG1iUq6H5
+    accessKeySecret: ns61VRwdwYf8spqpdlUuzwG1iUq6H5
+  redis:
+    host: localhost
+#    password: 123456
+    port: 6379
