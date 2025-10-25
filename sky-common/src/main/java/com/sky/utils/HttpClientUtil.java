@@ -21,7 +21,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Http工具类
+ * 封装了使用HttpClient发送GET和POST请求的相关方法
  */
 public class HttpClientUtil {
 
