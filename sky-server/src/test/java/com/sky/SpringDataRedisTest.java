@@ -14,7 +14,7 @@ import java.util.concurrent.TimeUnit;
  * @Version 1.0
  * @ Date 2025/10/24 23:45
  */
-@SpringBootTest
+//@SpringBootTest    不需要单元测试的时候就将该注解注释掉，这样每次启动程序就不再加载该单元测试类
 public class SpringDataRedisTest {
     @Resource
     // 注入redisTemplate用于操作redis
