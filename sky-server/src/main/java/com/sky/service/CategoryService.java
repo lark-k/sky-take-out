@@ -57,4 +57,11 @@ public interface CategoryService {
      * @return
      */
     List<Category> saveDishByCategory(Integer type);
+
+    /**
+     * 用户端显示显示分类信息
+     * @param type
+     * @return
+     */
+    List<Category> queryDishOrSetmealByCategory(Integer type);
 }

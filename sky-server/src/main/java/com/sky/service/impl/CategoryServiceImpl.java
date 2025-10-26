@@ -123,4 +123,15 @@ public class CategoryServiceImpl implements CategoryService {
     public List<Category> saveDishByCategory(Integer type) {
        return categoryMapper.saveDishByCategory(type);
     }
+
+    /**
+     * 用户端显示分类信息
+     * @param type
+     * @return
+     */
+    @Override
+    public List<Category> queryDishOrSetmealByCategory(Integer type) {
+        List<Category> list = categoryMapper.queryDishOrSetmealByCategory(type);
+        return list;
+    }
 }

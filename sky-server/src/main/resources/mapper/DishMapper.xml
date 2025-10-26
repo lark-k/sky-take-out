@@ -89,4 +89,23 @@
         where id = #{id}
     </select>
 
+    <!--涉及级联查询-->
+    <resultMap id="myResultMap02" type="com.sky.vo.DishVO">
+        <id property="id" column="id"></id>
+        <collection property="flavors" ofType="com.sky.entity.DishFlavor" column="id"
+                    select="com.sky.mapper.DishFlavorMapper.getByDishId">
+
+        </collection>
+    </resultMap>
+    <select id="getDishWithFlavorByCategoryId" resultMap="myResultMap02">
+        select dish.id,dish.name,category_id,price,image,description,dish.status,dish.update_time,category.name as
+        categoryName from dish left join category on dish.category_id = category.id
+        <where>
+            <if test="categoryId!=null">
+                and dish.category_id = #{categoryId}
+            </if>
+        </where>
+        order by dish.create_time DESC
+    </select>
+
 </mapper>

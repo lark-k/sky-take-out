@@ -58,4 +58,11 @@ public interface DishService {
      * @return
      */
     List<Dish> getByCategoryId(Long categoryId);
+
+    /**
+     * 根据分类id查找菜品和对应口味
+     * @param categoryId
+     * @return
+     */
+    List<DishVO> getDishWithFlavorByCategoryId(Long categoryId);
 }

@@ -72,4 +72,13 @@
     <select id="getCategoryNameById" resultType="java.lang.String">
         select name from category where id = #{categoryId}
     </select>
+    <select id="queryDishOrSetmealByCategory" resultType="com.sky.entity.Category">
+        select * from category
+        <where>
+            <if test="type!=null">
+                and type = #{type}
+            </if>
+        </where>
+        order by type ASC
+    </select>
 </mapper>

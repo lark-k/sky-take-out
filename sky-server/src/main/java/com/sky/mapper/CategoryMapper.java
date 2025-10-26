@@ -60,4 +60,11 @@ public interface CategoryMapper {
      * @return
      */
     String getCategoryNameById(Long categoryId);
+
+    /**
+     * 用户端显示分类信息
+     * @param type
+     * @return
+     */
+    List<Category> queryDishOrSetmealByCategory(Integer type);
 }
