@@ -137,4 +137,15 @@ public class SetmealServiceImpl implements SetmealService {
         // 4. 删除套餐后，与该套餐关联的套餐菜品关系表中对应的数据也要删除
         setmealDishMapper.delete(ids);
     }
+
+    /**
+     * 根据分类id查询套餐
+     * @param categoryId
+     * @return
+     */
+    @Override
+    public List<Setmeal> getByCategoryId(Long categoryId) {
+        List<Setmeal> setmeals = setmealMapper.getByCategoryId(categoryId);
+        return setmeals;
+    }
 }
