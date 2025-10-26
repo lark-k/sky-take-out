@@ -3,10 +3,12 @@ package com.sky.controller.user;
 import com.sky.entity.Setmeal;
 import com.sky.result.Result;
 import com.sky.service.SetmealService;
+import com.sky.vo.DishItemVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -37,5 +39,15 @@ public class SetmealController {
     public Result<List<Setmeal>> getByCategoryId(Long categoryId) {
         List<Setmeal> setmeals = setmealService.getByCategoryId(categoryId);
         return Result.success(setmeals);
+    }
+
+    /**
+     * 根据套餐id查询包含的菜品
+     * @return
+     */
+    @GetMapping(value = "/dish/{id}")
+    public Result<List<DishItemVO>> getDishBySetmealId(@PathVariable(value = "id") Long id){
+        List<DishItemVO> dishItemVOS = setmealService.getDishBySetmealId(id);
+        return Result.success(dishItemVOS);
     }
 }

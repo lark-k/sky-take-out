@@ -88,4 +88,8 @@
         #{id}
         </foreach>
     </select>
+    <select id="getDishBySetmealId" resultType="com.sky.vo.DishItemVO">
+        select setmeal_dish.name,copies,image,description from setmeal_dish left join dish  on setmeal_dish.dish_id = dish.id
+        where setmeal_id = #{id}
+    </select>
 </mapper>
