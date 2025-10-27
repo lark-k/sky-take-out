@@ -13,6 +13,7 @@ import com.sky.service.SetmealService;
 import com.sky.vo.DishItemVO;
 import com.sky.vo.SetmealVO;
 import org.springframework.beans.BeanUtils;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -49,9 +50,11 @@ public class SetmealServiceImpl implements SetmealService {
 
     /**
      * 新增套餐
-     *
+     * CacheEvict作用：一般增删改操作都要删除必要的缓存，用于保证缓存数据必须和数据库中的真实数据保持一致！
+     * 执行完该方法后，将redis缓存中的setmealCache下的所有缓存删除
      * @param setmealDTO
      */
+    @CacheEvict(cacheNames = "setmealCache",allEntries = true)
     @Override
     public void saveSetMeal(SetmealDTO setmealDTO) {
         Setmeal setmeal = new Setmeal();
@@ -83,11 +86,13 @@ public class SetmealServiceImpl implements SetmealService {
 
     /**
      * 修改套餐信息
-     *
+     * CacheEvict作用：
+     * 执行完该方法后，将redis缓存中的setmealCache下的所有缓存删除
      * @param setmealDTO
      */
     @Override
     @Transactional(rollbackFor = Exception.class)
+    @CacheEvict(cacheNames = "setmealCache",allEntries = true)
     public void updateSetMeal(SetmealDTO setmealDTO) {
         Setmeal setmeal = new Setmeal();
         // 将dto转换为JavaBean
@@ -105,11 +110,13 @@ public class SetmealServiceImpl implements SetmealService {
 
     /**
      * 修改套餐售卖状态
-     *
+     * CacheEvict作用：
+     * 执行完该方法后，将redis缓存中的setmealCache下的所有缓存删除
      * @param id
      * @param status
      */
     @Override
+    @CacheEvict(cacheNames = "setmealCache",allEntries = true)
     public void updateStatus(Long id, Integer status) {
         Setmeal setmeal = new Setmeal();
         setmeal.setId(id);
@@ -119,11 +126,13 @@ public class SetmealServiceImpl implements SetmealService {
 
     /**
      * 批量/单个删除套餐
-     *
+     * CacheEvict作用：
+     * 执行完该方法后，将redis缓存中的setmealCache下的所有缓存删除
      * @param ids
      */
     @Override
     @Transactional(rollbackFor = Exception.class)
+    @CacheEvict(cacheNames = "setmealCache",allEntries = true)
     public void deleteSetmeal(List<Long> ids) {
         // 1. 可以删除1个套餐，也可以批量删除多个套餐
         // 2. 正在售卖的套餐不能删除
