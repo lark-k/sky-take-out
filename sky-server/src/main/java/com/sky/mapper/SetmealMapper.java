@@ -71,7 +71,7 @@ public interface SetmealMapper {
      * @param categoryId
      * @return
      */
-    @Select(value = "select * from setmeal where category_id = #{categoryId}")
+    @Select(value = "select * from setmeal where category_id = #{categoryId} and status = 1")
     List<Setmeal> getByCategoryId(Long categoryId);
 
     /**
