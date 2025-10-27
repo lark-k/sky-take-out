@@ -133,8 +133,9 @@ public class DishServiceImpl implements DishService {
             for (DishFlavor flavor : flavors) {
                 flavor.setDishId(dishDTO.getId());
             }
+            dishFlavorMapper.batchInsert(flavors);
         }
-        dishFlavorMapper.batchInsert(flavors);
+
     }
 
     /**
