@@ -102,7 +102,7 @@
         categoryName from dish left join category on dish.category_id = category.id
         <where>
             <if test="categoryId!=null">
-                and dish.category_id = #{categoryId}
+                and dish.category_id = #{categoryId} and dish.status = 1
             </if>
         </where>
         order by dish.create_time DESC
