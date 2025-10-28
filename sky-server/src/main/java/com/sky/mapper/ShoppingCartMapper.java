@@ -4,6 +4,7 @@ import com.sky.entity.ShoppingCart;
 import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
+import org.apache.ibatis.annotations.Update;
 
 import java.util.List;
 
@@ -28,7 +29,7 @@ public interface ShoppingCartMapper {
     void insert(ShoppingCart shoppingCart);
 
     /**
-     * 根据购物车id更新数量
+     * 根据购物车id更新数量(+1)
      * @param id
      */
     void updateNumberById(Long id);
@@ -47,4 +48,17 @@ public interface ShoppingCartMapper {
      */
     @Delete(value = "delete from shopping_cart where user_id = #{userId}")
     void cleanByUserId(Long userId);
+
+    /**
+     * 删除购物车中的某一个菜品/套餐
+     * @param shoppingCart
+     */
+    void sub(ShoppingCart shoppingCart);
+
+    /**
+     * 根据购物车id更新数量(-1)
+     */
+    @Update(value = "update shopping_cart set number=number-1 where id = #{id}")
+    void subNumber(Long id);
+
 }

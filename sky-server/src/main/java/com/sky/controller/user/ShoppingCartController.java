@@ -53,13 +53,26 @@ public class ShoppingCartController {
 
     /**
      * 清空购物车
+     *
      * @return
      */
     @ApiOperation(value = "清空购物车")
     @DeleteMapping(value = "/clean")
-    public Result cleanShoppingCart(){
+    public Result cleanShoppingCart() {
         Long userId = BaseContext.getCurrentId();
         shoppingCartService.cleanShoppingCart(userId);
+        return Result.success();
+    }
+
+    /**
+     * 删除购物车中的某一个菜品/套餐
+     *
+     * @return
+     */
+    @ApiOperation(value = "删除购物车中的某一个菜品/套餐")
+    @PostMapping(value = "/sub")
+    public Result subShoppingCart(@RequestBody ShoppingCartDTO shoppingCartDTO) {
+        shoppingCartService.subShoppingCart(shoppingCartDTO);
         return Result.success();
     }
 }

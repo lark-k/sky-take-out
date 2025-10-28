@@ -85,10 +85,32 @@ public class ShoppingCartServiceImpl implements ShoppingCartService {
 
     /**
      * 清空购物车
+     *
      * @param userId
      */
     @Override
     public void cleanShoppingCart(Long userId) {
         shoppingCartMapper.cleanByUserId(userId);
+    }
+
+    /**
+     * 删除购物车中的某一个菜品/套餐
+     *
+     * @param shoppingCartDTO
+     */
+    @Override
+    public void subShoppingCart(ShoppingCartDTO shoppingCartDTO) {
+        ShoppingCart shoppingCart = new ShoppingCart();
+        BeanUtils.copyProperties(shoppingCartDTO, shoppingCart);
+        Long userId = BaseContext.getCurrentId();
+        shoppingCart.setUserId(userId);
+        // 1. 判断该项购物车中的数量是否>1,如果>1则只更新数量减1即可
+        ShoppingCart list = shoppingCartMapper.list(shoppingCart);
+        if (list.getNumber() > 1) {
+            shoppingCartMapper.subNumber(list.getId());
+        } else {
+            // 2. 如果数量<=1,则直接删除该项购物车即可
+            shoppingCartMapper.sub(shoppingCart);
+        }
     }
 }

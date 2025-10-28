@@ -28,4 +28,10 @@ public interface ShoppingCartService {
      * @param userId
      */
     void cleanShoppingCart(Long userId);
+
+    /**
+     * 删除购物车中的某一个菜品/套餐
+     * @param shoppingCartDTO
+     */
+    void subShoppingCart(ShoppingCartDTO shoppingCartDTO);
 }
