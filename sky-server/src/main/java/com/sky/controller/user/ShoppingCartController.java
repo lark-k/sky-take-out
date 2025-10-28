@@ -50,4 +50,16 @@ public class ShoppingCartController {
         List<ShoppingCart> shoppingCarts = shoppingCartService.showShoppingCart(userId);
         return Result.success(shoppingCarts);
     }
+
+    /**
+     * 清空购物车
+     * @return
+     */
+    @ApiOperation(value = "清空购物车")
+    @DeleteMapping(value = "/clean")
+    public Result cleanShoppingCart(){
+        Long userId = BaseContext.getCurrentId();
+        shoppingCartService.cleanShoppingCart(userId);
+        return Result.success();
+    }
 }

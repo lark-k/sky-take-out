@@ -82,4 +82,13 @@ public class ShoppingCartServiceImpl implements ShoppingCartService {
         List<ShoppingCart> shoppingCarts = shoppingCartMapper.show(userId);
         return shoppingCarts;
     }
+
+    /**
+     * 清空购物车
+     * @param userId
+     */
+    @Override
+    public void cleanShoppingCart(Long userId) {
+        shoppingCartMapper.cleanByUserId(userId);
+    }
 }

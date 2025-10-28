@@ -1,6 +1,7 @@
 package com.sky.mapper;
 
 import com.sky.entity.ShoppingCart;
+import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 
@@ -39,4 +40,11 @@ public interface ShoppingCartMapper {
      */
     @Select(value = "select * from shopping_cart where user_id = #{userId}")
     List<ShoppingCart> show(Long userId);
+
+    /**
+     * 根据用户id清空购物车
+     * @param userId
+     */
+    @Delete(value = "delete from shopping_cart where user_id = #{userId}")
+    void cleanByUserId(Long userId);
 }
