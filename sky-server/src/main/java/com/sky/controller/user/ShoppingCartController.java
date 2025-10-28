@@ -1,0 +1,40 @@
+package com.sky.controller.user;
+
+import com.sky.dto.ShoppingCartDTO;
+import com.sky.result.Result;
+import com.sky.service.ShoppingCartService;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import javax.annotation.Resource;
+
+/**
+ * @Author 梁科
+ * @Version 1.0
+ * @ Date 2025/10/28 0:29
+ */
+@Slf4j
+@Api(tags = "C端购物车相关接口")
+@RestController
+@RequestMapping(value = "/user/shoppingCart")
+public class ShoppingCartController {
+    @Resource
+    private ShoppingCartService shoppingCartService;
+
+    /**
+     * 增加购物车
+     *
+     * @return
+     */
+    @ApiOperation(value = "增加购物车")
+    @PostMapping(value = "/add")
+    public Result add(@RequestBody ShoppingCartDTO shoppingCartDTO) {
+        shoppingCartService.add(shoppingCartDTO);
+        return Result.success();
+    }
+}
