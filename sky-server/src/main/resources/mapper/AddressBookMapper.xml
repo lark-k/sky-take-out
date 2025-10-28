@@ -53,6 +53,9 @@
             <if test="userId!=null">
                 and user_id = #{userId}
             </if>
+            <if test="id!=null">
+                and id = #{id}
+            </if>
         </where>
     </update>
     <select id="getAllByUserId" resultType="com.sky.entity.AddressBook">

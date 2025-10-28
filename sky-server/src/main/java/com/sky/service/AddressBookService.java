@@ -35,4 +35,10 @@ public interface AddressBookService {
      * @param addressBook
      */
     void updateAddressBook(AddressBook addressBook);
+
+    /**
+     * 设置默认地址
+     * @param id
+     */
+    void setDefaultAddressById(Long id);
 }

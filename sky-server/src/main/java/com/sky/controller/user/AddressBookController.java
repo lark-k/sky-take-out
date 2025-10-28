@@ -68,14 +68,28 @@ public class AddressBookController {
 
     /**
      * 修改地址簿
+     *
      * @return
      */
     @ApiOperation(value = "修改地址簿")
     @PutMapping
-    public Result updateAddressBook(@RequestBody AddressBook addressBook){
+    public Result updateAddressBook(@RequestBody AddressBook addressBook) {
         Long userId = BaseContext.getCurrentId();
         addressBook.setUserId(userId);
         addressBookService.updateAddressBook(addressBook);
+        return Result.success();
+    }
+
+    /**
+     * 设置默认地址
+     *
+     * @return
+     */
+    @ApiOperation(value = "设置默认地址")
+    @PutMapping(value = "/default")
+    public Result setDefaultAddress(@RequestBody AddressBook addressBook) {
+        log.info("id = {}", addressBook.getId());
+        addressBookService.setDefaultAddressById(addressBook.getId());
         return Result.success();
     }
 }

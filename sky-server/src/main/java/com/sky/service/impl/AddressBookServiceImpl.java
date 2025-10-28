@@ -65,4 +65,18 @@ public class AddressBookServiceImpl implements AddressBookService {
     public void updateAddressBook(AddressBook addressBook) {
         addressBookMapper.update(addressBook);
     }
+
+    /**
+     * 设置默认地址
+     * @param id
+     */
+    @Override
+    public void setDefaultAddressById(Long id) {
+        Long userId = BaseContext.getCurrentId();
+        AddressBook addressBook = AddressBook.builder()
+                .userId(userId)
+                .id(id)
+                .isDefault(1).build();
+        addressBookMapper.update(addressBook);
+    }
 }
