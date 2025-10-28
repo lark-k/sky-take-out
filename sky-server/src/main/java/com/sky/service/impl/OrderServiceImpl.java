@@ -1,0 +1,94 @@
+package com.sky.service.impl;
+
+import com.sky.constant.MessageConstant;
+import com.sky.context.BaseContext;
+import com.sky.dto.OrdersSubmitDTO;
+import com.sky.entity.AddressBook;
+import com.sky.entity.OrderDetail;
+import com.sky.entity.Orders;
+import com.sky.entity.ShoppingCart;
+import com.sky.exception.AddressBookBusinessException;
+import com.sky.exception.ShoppingCartBusinessException;
+import com.sky.mapper.*;
+import com.sky.service.OrderService;
+import com.sky.vo.OrderSubmitVO;
+import org.springframework.beans.BeanUtils;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import javax.annotation.Resource;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * @Author 梁科
+ * @Version 1.0
+ * @ Date 2025/10/28 23:38
+ */
+@Service
+public class OrderServiceImpl implements OrderService {
+    @Resource
+    private AddressBookMapper addressBookMapper;
+    @Resource
+    private ShoppingCartMapper shoppingCartMapper;
+    @Resource
+    private OrderMapper orderMapper;
+    @Resource
+    private OrderDetailMapper orderDetailMapper;
+    @Resource
+    private UserMapper userMapper;
+
+    /**
+     * 用户端提交订单
+     *
+     * @param ordersSubmitDTO
+     * @return
+     */
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public OrderSubmitVO submitOrder(OrdersSubmitDTO ordersSubmitDTO) {
+        // 1. 检查地址簿是否为空
+        AddressBook addressBook = addressBookMapper.getById(ordersSubmitDTO.getAddressBookId());
+        if (addressBook == null) {
+            throw new AddressBookBusinessException(MessageConstant.ADDRESS_BOOK_IS_NULL);
+        }
+        // 2. 检查购物车是否为空
+        Long userId = BaseContext.getCurrentId();
+        List<ShoppingCart> shoppingCarts = shoppingCartMapper.show(userId);
+        if (shoppingCarts == null || shoppingCarts.size() == 0) {
+            throw new ShoppingCartBusinessException(MessageConstant.SHOPPING_CART_IS_NULL);
+        }
+        // 3. 插入一条order表数据
+        Orders orders = new Orders();
+        BeanUtils.copyProperties(ordersSubmitDTO,orders);
+        orders.setOrderTime(LocalDateTime.now());
+        orders.setAddress(addressBook.getDetail());
+        orders.setConsignee(addressBook.getConsignee());
+        orders.setNumber(String.valueOf(System.currentTimeMillis()));
+        orders.setPhone(addressBook.getPhone());
+        orders.setUserId(userId);
+        orders.setPayStatus(Orders.UN_PAID);
+        orders.setStatus(Orders.PENDING_PAYMENT);
+        orderMapper.insert(orders);
+        // 该集合用于批量插入order_detail表
+        List<OrderDetail> orderDetails = new ArrayList<>();
+        // 4. 插入n条order_detail表数据
+        for (ShoppingCart shoppingCart : shoppingCarts) {
+            OrderDetail orderDetail = new OrderDetail();
+            BeanUtils.copyProperties(shoppingCart,orderDetail);
+            orderDetail.setOrderId(orders.getId());
+            orderDetails.add(orderDetail);
+        }
+        orderDetailMapper.batchInsert(orderDetails);
+        // 5. 删除该用户的购物车表信息
+        shoppingCartMapper.cleanByUserId(userId);
+        // 6. 封装OrderSubmitVO对象进行返回
+        OrderSubmitVO orderSubmitVO = new OrderSubmitVO();
+        orderSubmitVO.setId(orders.getId());
+        orderSubmitVO.setOrderTime(orders.getOrderTime());
+        orderSubmitVO.setOrderNumber(orders.getNumber());
+        orderSubmitVO.setOrderAmount(orders.getAmount());
+        return orderSubmitVO;
+    }
+}

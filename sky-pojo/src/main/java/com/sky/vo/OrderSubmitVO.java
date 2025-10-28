@@ -1,5 +1,6 @@
 package com.sky.vo;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -14,12 +15,21 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 public class OrderSubmitVO implements Serializable {
-    //订单id
+    /**
+     * 订单id
+     */
     private Long id;
-    //订单号
+    /**
+     * 订单号
+     */
     private String orderNumber;
-    //订单金额
+    /**
+     * 订单金额
+     */
     private BigDecimal orderAmount;
-    //下单时间
+    /**
+     * 订单时间
+     */
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime orderTime;
 }
