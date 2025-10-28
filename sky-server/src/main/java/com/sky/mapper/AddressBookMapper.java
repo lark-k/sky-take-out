@@ -2,6 +2,7 @@ package com.sky.mapper;
 
 import com.sky.entity.AddressBook;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Select;
 
 import java.util.List;
 
@@ -24,4 +25,12 @@ public interface AddressBookMapper {
      * @return
      */
     List<AddressBook> getAllByUserId(Long userId);
+
+    /**
+     * 根据id查询地址簿
+     * @param id
+     * @return
+     */
+    @Select(value = "select * from address_book where id = #{id}")
+    AddressBook getById(Long id);
 }

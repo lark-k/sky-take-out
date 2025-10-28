@@ -42,13 +42,27 @@ public class AddressBookController {
 
     /**
      * 查询当前用户的所有地址簿
+     *
      * @return
      */
     @GetMapping(value = "/list")
     @ApiOperation(value = "查询当前用户的所有地址簿")
-    public Result<List<AddressBook>> showAddressBook(){
+    public Result<List<AddressBook>> showAddressBook() {
         Long userId = BaseContext.getCurrentId();
         List<AddressBook> list = addressBookService.getAllAddressBookByUserId(userId);
         return Result.success(list);
+    }
+
+    /**
+     * 根据id查询地址簿
+     *
+     * @param id
+     * @return
+     */
+    @ApiOperation(value = "根据id查询地址簿")
+    @GetMapping(value = "/{id}")
+    public Result<AddressBook> getById(@PathVariable(value = "id") Long id) {
+        AddressBook addressBook = addressBookService.getById(id);
+        return Result.success(addressBook);
     }
 }

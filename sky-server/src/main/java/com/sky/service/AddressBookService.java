@@ -22,4 +22,11 @@ public interface AddressBookService {
      * @return
      */
     List<AddressBook> getAllAddressBookByUserId(Long userId);
+
+    /**
+     * 根据id查询地址簿
+     * @param id
+     * @return
+     */
+    AddressBook getById(Long id);
 }

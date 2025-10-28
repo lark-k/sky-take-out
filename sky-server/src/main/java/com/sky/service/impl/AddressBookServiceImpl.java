@@ -45,4 +45,15 @@ public class AddressBookServiceImpl implements AddressBookService {
         List<AddressBook> list = addressBookMapper.getAllByUserId(userId);
         return list;
     }
+
+    /**
+     * 根据id查询地址簿
+     * @param id
+     * @return
+     */
+    @Override
+    public AddressBook getById(Long id) {
+        AddressBook addressBook = addressBookMapper.getById(id);
+        return addressBook;
+    }
 }
