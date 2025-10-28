@@ -71,4 +71,15 @@ public class ShoppingCartServiceImpl implements ShoppingCartService {
 
 
     }
+
+    /**
+     * 查看购物车
+     *
+     * @return
+     */
+    @Override
+    public List<ShoppingCart> showShoppingCart(Long userId) {
+        List<ShoppingCart> shoppingCarts = shoppingCartMapper.show(userId);
+        return shoppingCarts;
+    }
 }

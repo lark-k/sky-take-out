@@ -2,6 +2,9 @@ package com.sky.mapper;
 
 import com.sky.entity.ShoppingCart;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Select;
+
+import java.util.List;
 
 /**
  * @Author 梁科
@@ -28,4 +31,12 @@ public interface ShoppingCartMapper {
      * @param id
      */
     void updateNumberById(Long id);
+
+    /**
+     * 查看购物车
+     * @param userId
+     * @return
+     */
+    @Select(value = "select * from shopping_cart where user_id = #{userId}")
+    List<ShoppingCart> show(Long userId);
 }

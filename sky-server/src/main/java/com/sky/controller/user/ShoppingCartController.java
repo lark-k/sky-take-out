@@ -1,17 +1,17 @@
 package com.sky.controller.user;
 
+import com.sky.context.BaseContext;
 import com.sky.dto.ShoppingCartDTO;
+import com.sky.entity.ShoppingCart;
 import com.sky.result.Result;
 import com.sky.service.ShoppingCartService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
+import java.util.List;
 
 /**
  * @Author 梁科
@@ -36,5 +36,18 @@ public class ShoppingCartController {
     public Result add(@RequestBody ShoppingCartDTO shoppingCartDTO) {
         shoppingCartService.add(shoppingCartDTO);
         return Result.success();
+    }
+
+    /**
+     * 查看购物车
+     *
+     * @return
+     */
+    @ApiOperation(value = "查看购物车")
+    @GetMapping(value = "/list")
+    public Result<List<ShoppingCart>> showShoppingCart() {
+        Long userId = BaseContext.getCurrentId();
+        List<ShoppingCart> shoppingCarts = shoppingCartService.showShoppingCart(userId);
+        return Result.success(shoppingCarts);
     }
 }
