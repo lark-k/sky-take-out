@@ -79,4 +79,15 @@ public class AddressBookServiceImpl implements AddressBookService {
                 .isDefault(1).build();
         addressBookMapper.update(addressBook);
     }
+
+    /**
+     * 查询某个用户的默认地址
+     * @param addressBook1
+     * @return
+     */
+    @Override
+    public AddressBook getDefaultAddress(AddressBook addressBook1) {
+        AddressBook addressBook = addressBookMapper.getDefaultAddress(addressBook1);
+        return addressBook;
+    }
 }

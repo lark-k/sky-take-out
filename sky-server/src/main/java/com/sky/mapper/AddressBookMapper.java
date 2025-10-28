@@ -39,4 +39,11 @@ public interface AddressBookMapper {
      * @param addressBook
      */
     void update(AddressBook addressBook);
+
+    /**
+     * 查询某个用户的默认地址
+     * @param addressBook1
+     * @return
+     */
+    AddressBook getDefaultAddress(AddressBook addressBook1);
 }

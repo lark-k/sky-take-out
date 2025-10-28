@@ -92,4 +92,20 @@ public class AddressBookController {
         addressBookService.setDefaultAddressById(addressBook.getId());
         return Result.success();
     }
+
+    /**
+     * 查询默认地址
+     *
+     * @return
+     */
+    @ApiOperation(value = "查询默认地址")
+    @GetMapping(value = "/default")
+    public Result<AddressBook> getDefaultAddress() {
+        Long userId = BaseContext.getCurrentId();
+        AddressBook addressBook1 = AddressBook.builder()
+                .userId(userId)
+                .isDefault(1).build();
+        AddressBook addressBook = addressBookService.getDefaultAddress(addressBook1);
+        return Result.success(addressBook);
+    }
 }

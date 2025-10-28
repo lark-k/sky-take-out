@@ -41,4 +41,11 @@ public interface AddressBookService {
      * @param id
      */
     void setDefaultAddressById(Long id);
+
+    /**
+     * 查询某个用户的默认地址
+     * @param addressBook1
+     * @return
+     */
+    AddressBook getDefaultAddress(AddressBook addressBook1);
 }
