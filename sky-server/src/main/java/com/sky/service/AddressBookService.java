@@ -1,0 +1,25 @@
+package com.sky.service;
+
+import com.sky.entity.AddressBook;
+
+import java.util.List;
+
+/**
+ * @Author 梁科
+ * @Version 1.0
+ * @ Date 2025/10/28 16:04
+ */
+public interface AddressBookService {
+    /**
+     * 增加地址簿
+     * @param addressBook
+     */
+    void addAddressBook(AddressBook addressBook);
+
+    /**
+     * 查询当前用户的所有地址簿
+     * @param userId
+     * @return
+     */
+    List<AddressBook> getAllAddressBookByUserId(Long userId);
+}

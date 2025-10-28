@@ -1,0 +1,27 @@
+package com.sky.mapper;
+
+import com.sky.entity.AddressBook;
+import org.apache.ibatis.annotations.Mapper;
+
+import java.util.List;
+
+/**
+ * @Author 梁科
+ * @Version 1.0
+ * @ Date 2025/10/28 16:04
+ */
+@Mapper
+public interface AddressBookMapper {
+    /**
+     * 增加地址簿
+     * @param addressBook
+     */
+    void insert(AddressBook addressBook);
+
+    /**
+     * 查询当前用户的所有地址簿
+     * @param userId
+     * @return
+     */
+    List<AddressBook> getAllByUserId(Long userId);
+}

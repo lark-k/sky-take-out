@@ -1,0 +1,48 @@
+package com.sky.service.impl;
+
+import com.sky.context.BaseContext;
+import com.sky.entity.AddressBook;
+import com.sky.mapper.AddressBookMapper;
+import com.sky.service.AddressBookService;
+import org.springframework.stereotype.Service;
+
+import javax.annotation.Resource;
+import java.util.List;
+
+/**
+ * @Author 梁科
+ * @Version 1.0
+ * @ Date 2025/10/28 16:04
+ */
+@Service
+public class AddressBookServiceImpl implements AddressBookService {
+    @Resource
+    private AddressBookMapper addressBookMapper;
+
+    /**
+     * 增加地址簿
+     *
+     * @param addressBook
+     */
+    @Override
+    public void addAddressBook(AddressBook addressBook) {
+        // 从ThreadLocal中拿到userId
+        Long userId = BaseContext.getCurrentId();
+        addressBook.setUserId(userId);
+        // 增加地址簿时，默认不是默认地址
+        addressBook.setIsDefault(0);
+        addressBookMapper.insert(addressBook);
+    }
+
+    /**
+     * 查询当前用户的所有地址簿
+     *
+     * @param userId
+     * @return
+     */
+    @Override
+    public List<AddressBook> getAllAddressBookByUserId(Long userId) {
+        List<AddressBook> list = addressBookMapper.getAllByUserId(userId);
+        return list;
+    }
+}
