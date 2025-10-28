@@ -108,4 +108,16 @@ public class AddressBookController {
         AddressBook addressBook = addressBookService.getDefaultAddress(addressBook1);
         return Result.success(addressBook);
     }
+
+    /**
+     * 根据id删除地址
+     *
+     * @return
+     */
+    @ApiOperation(value = "根据id删除地址")
+    @DeleteMapping
+    public Result delete(Long id) {
+        addressBookService.deleteAddress(id);
+        return Result.success();
+    }
 }

@@ -103,4 +103,13 @@ public class AddressBookServiceImpl implements AddressBookService {
         AddressBook addressBook = addressBookMapper.getDefaultAddress(addressBook1);
         return addressBook;
     }
+
+    /**
+     * 根据id删除地址
+     * @param id
+     */
+    @Override
+    public void deleteAddress(Long id) {
+        addressBookMapper.deleteById(id);
+    }
 }

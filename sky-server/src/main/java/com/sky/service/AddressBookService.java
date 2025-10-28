@@ -48,4 +48,10 @@ public interface AddressBookService {
      * @return
      */
     AddressBook getDefaultAddress(AddressBook addressBook1);
+
+    /**
+     * 根据id删除地址
+     * @param id
+     */
+    void deleteAddress(Long id);
 }

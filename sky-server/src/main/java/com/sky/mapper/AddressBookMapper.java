@@ -1,8 +1,10 @@
 package com.sky.mapper;
 
 import com.sky.entity.AddressBook;
+import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
+import org.springframework.web.bind.annotation.DeleteMapping;
 
 import java.util.List;
 
@@ -46,4 +48,11 @@ public interface AddressBookMapper {
      * @return
      */
     AddressBook getDefaultAddress(AddressBook addressBook1);
+
+    /**
+     * 根据id删除地址
+     * @param id
+     */
+    @Delete(value = "delete from address_book where id = #{id}")
+    void deleteById(Long id);
 }
