@@ -56,4 +56,13 @@ public class AddressBookServiceImpl implements AddressBookService {
         AddressBook addressBook = addressBookMapper.getById(id);
         return addressBook;
     }
+
+    /**
+     * 修改地址簿
+     * @param addressBook
+     */
+    @Override
+    public void updateAddressBook(AddressBook addressBook) {
+        addressBookMapper.update(addressBook);
+    }
 }

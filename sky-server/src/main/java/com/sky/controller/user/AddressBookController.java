@@ -65,4 +65,17 @@ public class AddressBookController {
         AddressBook addressBook = addressBookService.getById(id);
         return Result.success(addressBook);
     }
+
+    /**
+     * 修改地址簿
+     * @return
+     */
+    @ApiOperation(value = "修改地址簿")
+    @PutMapping
+    public Result updateAddressBook(@RequestBody AddressBook addressBook){
+        Long userId = BaseContext.getCurrentId();
+        addressBook.setUserId(userId);
+        addressBookService.updateAddressBook(addressBook);
+        return Result.success();
+    }
 }

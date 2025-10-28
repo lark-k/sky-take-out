@@ -33,4 +33,10 @@ public interface AddressBookMapper {
      */
     @Select(value = "select * from address_book where id = #{id}")
     AddressBook getById(Long id);
+
+    /**
+     * 修改地址簿
+     * @param addressBook
+     */
+    void update(AddressBook addressBook);
 }

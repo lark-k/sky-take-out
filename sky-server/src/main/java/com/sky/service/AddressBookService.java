@@ -29,4 +29,10 @@ public interface AddressBookService {
      * @return
      */
     AddressBook getById(Long id);
+
+    /**
+     * 修改地址簿
+     * @param addressBook
+     */
+    void updateAddressBook(AddressBook addressBook);
 }
