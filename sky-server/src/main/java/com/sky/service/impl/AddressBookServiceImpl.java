@@ -73,6 +73,19 @@ public class AddressBookServiceImpl implements AddressBookService {
     @Override
     public void setDefaultAddressById(Long id) {
         Long userId = BaseContext.getCurrentId();
+        // 1. 查询该用户的当前默认地址
+        AddressBook addressBook1 = AddressBook.builder()
+                .isDefault(1)
+                .userId(userId)
+                .build();
+        AddressBook defaultAddress = addressBookMapper.getDefaultAddress(addressBook1);
+        if(defaultAddress != null){
+            // 2. 将当前默认地址设为非默认地址
+            addressBook1.setIsDefault(0);
+            addressBook1.setId(defaultAddress.getId());
+            addressBookMapper.update(addressBook1);
+        }
+        // 3. 设置新的默认地址
         AddressBook addressBook = AddressBook.builder()
                 .userId(userId)
                 .id(id)
