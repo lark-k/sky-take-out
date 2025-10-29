@@ -1,7 +1,10 @@
 package com.sky.service.impl;
 
+import com.github.pagehelper.Page;
+import com.github.pagehelper.PageHelper;
 import com.sky.constant.MessageConstant;
 import com.sky.context.BaseContext;
+import com.sky.dto.OrdersPageQueryDTO;
 import com.sky.dto.OrdersPaymentDTO;
 import com.sky.dto.OrdersSubmitDTO;
 import com.sky.entity.AddressBook;
@@ -11,8 +14,10 @@ import com.sky.entity.ShoppingCart;
 import com.sky.exception.AddressBookBusinessException;
 import com.sky.exception.ShoppingCartBusinessException;
 import com.sky.mapper.*;
+import com.sky.result.PageResult;
 import com.sky.service.OrderService;
 import com.sky.vo.OrderSubmitVO;
+import com.sky.vo.OrderVO;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
@@ -64,7 +69,7 @@ public class OrderServiceImpl implements OrderService {
         }
         // 3. 插入一条order表数据
         Orders orders = new Orders();
-        BeanUtils.copyProperties(ordersSubmitDTO,orders);
+        BeanUtils.copyProperties(ordersSubmitDTO, orders);
         orders.setOrderTime(LocalDateTime.now());
         orders.setAddress(addressBook.getDetail());
         orders.setConsignee(addressBook.getConsignee());
@@ -79,7 +84,7 @@ public class OrderServiceImpl implements OrderService {
         // 4. 插入n条order_detail表数据
         for (ShoppingCart shoppingCart : shoppingCarts) {
             OrderDetail orderDetail = new OrderDetail();
-            BeanUtils.copyProperties(shoppingCart,orderDetail);
+            BeanUtils.copyProperties(shoppingCart, orderDetail);
             orderDetail.setOrderId(orders.getId());
             orderDetails.add(orderDetail);
         }
@@ -97,6 +102,7 @@ public class OrderServiceImpl implements OrderService {
 
     /**
      * 订单支付成功
+     *
      * @param ordersPaymentDTO
      */
     @Override
@@ -104,12 +110,44 @@ public class OrderServiceImpl implements OrderService {
         // 订单支付成功后，修改订单表中的数据
         // 1. 根据订单号查询订单
         Orders orders = orderMapper.getByorderNumber(ordersPaymentDTO.getOrderNumber());
-        log.info("orders = {}",orders);
+        log.info("orders = {}", orders);
         // 2. 根据订单id修改订单信息
         orders.setStatus(Orders.TO_BE_CONFIRMED);
         orders.setPayStatus(Orders.PAID);
         orders.setCheckoutTime(LocalDateTime.now());
         orders.setPayMethod(ordersPaymentDTO.getPayMethod());
         orderMapper.update(orders);
+    }
+
+    /**
+     * 分页查询历史订单
+     *
+     * @param page
+     * @param pageSize
+     * @param status
+     * @return
+     */
+    @Override
+    public PageResult pageQueryHistoryOrder(Integer page, Integer pageSize, Integer status) {
+        // 开启分页查询
+        PageHelper.startPage(page, pageSize);
+        // 根据userId + status 进行分页查询
+        OrdersPageQueryDTO ordersPageQueryDTO = new OrdersPageQueryDTO();
+        Long userId = BaseContext.getCurrentId();
+        ordersPageQueryDTO.setUserId(userId);
+        ordersPageQueryDTO.setStatus(status);
+        Page<Orders> pageOrders = orderMapper.pageQuery(ordersPageQueryDTO);
+        // 用于封装数据返回结果
+        List<OrderVO> list = new ArrayList<>();
+        for (Orders pageOrder : pageOrders) {
+            OrderVO orderVO = new OrderVO();
+            BeanUtils.copyProperties(pageOrder, orderVO);
+            Long id = pageOrder.getId();
+            // 根据订单id查找订单明细
+            List<OrderDetail> orderDetails = orderDetailMapper.getByOrderId(id);
+            orderVO.setOrderDetailList(orderDetails);
+            list.add(orderVO);
+        }
+        return new PageResult(pageOrders.getTotal(), list);
     }
 }

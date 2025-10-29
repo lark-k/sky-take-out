@@ -2,6 +2,7 @@ package com.sky.controller.user;
 
 import com.sky.dto.OrdersPaymentDTO;
 import com.sky.dto.OrdersSubmitDTO;
+import com.sky.result.PageResult;
 import com.sky.result.Result;
 import com.sky.service.OrderService;
 import com.sky.vo.OrderPaymentVO;
@@ -12,6 +13,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
+import javax.validation.Valid;
 
 /**
  * @Author 梁科
@@ -34,21 +36,35 @@ public class OrderController {
     @ApiOperation(value = "提交订单")
     @PostMapping(value = "/submit")
     public Result<OrderSubmitVO> submitOrder(@RequestBody OrdersSubmitDTO ordersSubmitDTO) {
-        log.info("ordersSubmitDTO = {}",ordersSubmitDTO);
+        log.info("ordersSubmitDTO = {}", ordersSubmitDTO);
         OrderSubmitVO orderSubmitVO = orderService.submitOrder(ordersSubmitDTO);
         return Result.success(orderSubmitVO);
     }
 
     /**
      * 订单支付
+     *
      * @return
      */
     @ApiOperation(value = "订单支付")
     @PutMapping(value = "/payment")
-    public Result<OrderPaymentVO> payment(@RequestBody OrdersPaymentDTO ordersPaymentDTO){
+    public Result<OrderPaymentVO> payment(@RequestBody OrdersPaymentDTO ordersPaymentDTO) {
         // 此处跳过微信支付核心逻辑，直接默认支付成功
-        log.info("ordersPaymentDTO = {}",ordersPaymentDTO);
+        log.info("ordersPaymentDTO = {}", ordersPaymentDTO);
         orderService.paySuccess(ordersPaymentDTO);
         return Result.success(new OrderPaymentVO());
+    }
+
+    /**
+     * 分页查询历史订单
+     *
+     * @return
+     */
+    @GetMapping(value = "/historyOrders")
+    @ApiOperation(value = "分页查询历史订单")
+    public Result<PageResult> pageQueryHistoryOrder(Integer page, Integer pageSize, Integer status) {
+        log.info("page = {},pageSize = {},status = {}", page, pageSize, status);
+        PageResult pageResult = orderService.pageQueryHistoryOrder(page, pageSize, status);
+        return Result.success(pageResult);
     }
 }
