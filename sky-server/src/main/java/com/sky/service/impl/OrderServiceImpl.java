@@ -224,7 +224,12 @@ public class OrderServiceImpl implements OrderService {
             BeanUtils.copyProperties(orders,orderVO);
             Long id = orders.getId();
             List<OrderDetail> orderDetails = orderDetailMapper.getByOrderId(id);
-            orderVO.setOrderDishes(orderDetails.toString());
+            // todo 将菜品信息拼接为字符串
+            String orderDishes = "";
+            for (OrderDetail orderDetail : orderDetails) {
+                orderDishes += orderDetail.getName() + "*" + orderDetail.getNumber();
+            }
+            orderVO.setOrderDishes(orderDishes);
             list.add(orderVO);
         }
         PageResult pageResult = new PageResult(ordersPage.getTotal(), list);
