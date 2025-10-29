@@ -10,6 +10,7 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -51,5 +52,16 @@ public class OrderController {
     public Result<OrderStatisticsVO> getOrderStatistics() {
         OrderStatisticsVO orderStatisticsVO = orderService.getOrderStatistics();
         return Result.success(orderStatisticsVO);
+    }
+
+    /**
+     * 查询订单详情
+     * @return
+     */
+    @ApiOperation(value = "查询订单详情")
+    @GetMapping(value = "/details/{id}")
+    public Result<OrderVO> getOrderDetail(@PathVariable(value = "id") Long id){
+        OrderVO orderVO = orderService.getOrderDetailByOrderId(id);
+        return Result.success(orderVO);
     }
 }
