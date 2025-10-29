@@ -279,4 +279,19 @@ public class OrderServiceImpl implements OrderService {
         // 退款逻辑暂时跳过去
         orderMapper.update(orders);
     }
+
+    /**
+     * 管理端取消订单
+     * @param ordersCancelDTO
+     */
+    @Override
+    public void cancelOrder(OrdersCancelDTO ordersCancelDTO) {
+        Orders orders = new Orders();
+        orders.setId(ordersCancelDTO.getId());
+        orders.setCancelReason(ordersCancelDTO.getCancelReason());
+        orders.setStatus(Orders.CANCELLED);
+        orders.setCancelTime(LocalDateTime.now());
+        // 退款逻辑暂时跳过
+        orderMapper.update(orders);
+    }
 }
