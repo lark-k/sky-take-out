@@ -2,6 +2,7 @@ package com.sky.service.impl;
 
 import com.sky.constant.MessageConstant;
 import com.sky.context.BaseContext;
+import com.sky.dto.OrdersPaymentDTO;
 import com.sky.dto.OrdersSubmitDTO;
 import com.sky.entity.AddressBook;
 import com.sky.entity.OrderDetail;
@@ -12,6 +13,7 @@ import com.sky.exception.ShoppingCartBusinessException;
 import com.sky.mapper.*;
 import com.sky.service.OrderService;
 import com.sky.vo.OrderSubmitVO;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -27,6 +29,7 @@ import java.util.List;
  * @ Date 2025/10/28 23:38
  */
 @Service
+@Slf4j
 public class OrderServiceImpl implements OrderService {
     @Resource
     private AddressBookMapper addressBookMapper;
@@ -90,5 +93,23 @@ public class OrderServiceImpl implements OrderService {
         orderSubmitVO.setOrderNumber(orders.getNumber());
         orderSubmitVO.setOrderAmount(orders.getAmount());
         return orderSubmitVO;
+    }
+
+    /**
+     * 订单支付成功
+     * @param ordersPaymentDTO
+     */
+    @Override
+    public void paySuccess(OrdersPaymentDTO ordersPaymentDTO) {
+        // 订单支付成功后，修改订单表中的数据
+        // 1. 根据订单号查询订单
+        Orders orders = orderMapper.getByorderNumber(ordersPaymentDTO.getOrderNumber());
+        log.info("orders = {}",orders);
+        // 2. 根据订单id修改订单信息
+        orders.setStatus(Orders.TO_BE_CONFIRMED);
+        orders.setPayStatus(Orders.PAID);
+        orders.setCheckoutTime(LocalDateTime.now());
+        orders.setPayMethod(ordersPaymentDTO.getPayMethod());
+        orderMapper.update(orders);
     }
 }

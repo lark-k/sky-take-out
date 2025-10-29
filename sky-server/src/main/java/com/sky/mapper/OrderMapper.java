@@ -2,6 +2,7 @@ package com.sky.mapper;
 
 import com.sky.entity.Orders;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Select;
 
 /**
  * @Author 梁科
@@ -15,4 +16,18 @@ public interface OrderMapper {
      * @param orders
      */
     void insert(Orders orders);
+
+    /**
+     * 根据订单号查询订单
+     * @param orderNumber
+     * @return
+     */
+    @Select(value = "select * from orders where number = #{orderNumber}")
+    Orders getByorderNumber(String orderNumber);
+
+    /**
+     * 根据订单id修改订单信息
+     * @param orders
+     */
+    void update(Orders orders);
 }

@@ -1,5 +1,6 @@
 package com.sky.service;
 
+import com.sky.dto.OrdersPaymentDTO;
 import com.sky.dto.OrdersSubmitDTO;
 import com.sky.vo.OrderSubmitVO;
 
@@ -15,4 +16,10 @@ public interface OrderService {
      * @return
      */
     OrderSubmitVO submitOrder(OrdersSubmitDTO ordersSubmitDTO);
+
+    /**
+     * 订单支付成功
+     * @param ordersPaymentDTO
+     */
+    void paySuccess(OrdersPaymentDTO ordersPaymentDTO);
 }
