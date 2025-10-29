@@ -114,4 +114,13 @@
         </where>
         order by order_time DESC
     </select>
+    <select id="getToBeConfirmed" resultType="java.lang.Integer">
+        select count(id) from orders where status = 2
+    </select>
+    <select id="getConfirmed" resultType="java.lang.Integer">
+        select count(id) from orders where status = 3
+    </select>
+    <select id="getDeliveryInProgress" resultType="java.lang.Integer">
+        select count(id) from orders where status = 4
+    </select>
 </mapper>

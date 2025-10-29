@@ -16,6 +16,7 @@ import com.sky.exception.ShoppingCartBusinessException;
 import com.sky.mapper.*;
 import com.sky.result.PageResult;
 import com.sky.service.OrderService;
+import com.sky.vo.OrderStatisticsVO;
 import com.sky.vo.OrderSubmitVO;
 import com.sky.vo.OrderVO;
 import lombok.extern.slf4j.Slf4j;
@@ -228,5 +229,24 @@ public class OrderServiceImpl implements OrderService {
         }
         PageResult pageResult = new PageResult(ordersPage.getTotal(), list);
         return pageResult;
+    }
+
+    /**
+     * 获取各个状态的订单数量
+     * @return
+     */
+    @Override
+    public OrderStatisticsVO getOrderStatistics() {
+        // 获取待接单数量
+        Integer toBeConfirmed = orderMapper.getToBeConfirmed();
+        // 获取待派送数量
+        Integer confirmed = orderMapper.getConfirmed();
+        // 获取派送中数量
+        Integer deliveryInProgress = orderMapper.getDeliveryInProgress();
+        OrderStatisticsVO orderStatisticsVO = new OrderStatisticsVO();
+        orderStatisticsVO.setToBeConfirmed(toBeConfirmed);
+        orderStatisticsVO.setConfirmed(confirmed);
+        orderStatisticsVO.setDeliveryInProgress(deliveryInProgress);
+        return orderStatisticsVO;
     }
 }

@@ -4,8 +4,10 @@ import com.sky.dto.OrdersPageQueryDTO;
 import com.sky.result.PageResult;
 import com.sky.result.Result;
 import com.sky.service.OrderService;
+import com.sky.vo.OrderStatisticsVO;
 import com.sky.vo.OrderVO;
 import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -38,5 +40,16 @@ public class OrderController {
         log.info("ordersPageQueryDTO = {}", ordersPageQueryDTO);
         PageResult pageResult = orderService.pageQueryOnAdmin(ordersPageQueryDTO);
         return Result.success(pageResult);
+    }
+
+    /**
+     * 获取各个状态的订单数量
+     * @return
+     */
+    @GetMapping(value = "/statistics")
+    @ApiOperation(value = "获取各个状态的订单数量")
+    public Result<OrderStatisticsVO> getOrderStatistics() {
+        OrderStatisticsVO orderStatisticsVO = orderService.getOrderStatistics();
+        return Result.success(orderStatisticsVO);
     }
 }

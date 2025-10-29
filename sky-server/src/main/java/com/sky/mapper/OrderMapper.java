@@ -47,4 +47,23 @@ public interface OrderMapper {
      */
     @Select(value = "select * from orders where id = #{id}")
     Orders getByOrderId(Long id);
+
+    /**
+     * 获取待接单数量
+     * @return
+     */
+    Integer getToBeConfirmed();
+
+    /**
+     * 获取待派送数量
+     * @return
+     */
+    Integer getConfirmed();
+
+    /**
+     * 获取派送中数量
+     * @return
+     */
+    Integer getDeliveryInProgress();
+
 }
