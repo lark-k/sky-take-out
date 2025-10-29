@@ -116,4 +116,16 @@ public class OrderController {
         orderService.delivery(id);
         return Result.success();
     }
+
+    /**
+     * 完成订单
+     * @return
+     */
+    @ApiOperation(value = "完成订单")
+    @PutMapping(value = "/complete/{id}")
+    public Result complete(@PathVariable(value = "id") Long id){
+        log.info("id = {}",id);
+        orderService.complete(id);
+        return Result.success();
+    }
 }
