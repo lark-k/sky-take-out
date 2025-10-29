@@ -71,13 +71,26 @@ public class OrderController {
 
     /**
      * 根据订单id查询订单详情
+     *
      * @param id
      * @return
      */
     @ApiOperation(value = "根据订单id查询订单详情")
     @GetMapping(value = "/orderDetail/{id}")
-    public Result<OrderVO> getOrderDetailByOrderId(@PathVariable(value = "id") Long id){
+    public Result<OrderVO> getOrderDetailByOrderId(@PathVariable(value = "id") Long id) {
         OrderVO orderVO = orderService.getOrderDetailByOrderId(id);
         return Result.success(orderVO);
+    }
+
+    /**
+     * 取消订单
+     *
+     * @return
+     */
+    @ApiOperation(value = "取消订单")
+    @PutMapping(value = "/cancel/{id}")
+    public Result cancelOrder(@PathVariable(value = "id") Long id) {
+        orderService.cancelOrder(id);
+        return Result.success();
     }
 }
