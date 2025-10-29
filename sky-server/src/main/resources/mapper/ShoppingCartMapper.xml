@@ -8,6 +8,15 @@
                 #{number})
 
     </insert>
+    <insert id="bantchInsert">
+        insert into shopping_cart (name, image, user_id, dish_id, setmeal_id, dish_flavor, amount, create_time, number)
+        VALUES
+        <foreach collection="shoppingCarts" separator="," item="sc">
+            (#{sc.name}, #{sc.image}, #{sc.userId}, #{sc.dishId}, #{sc.setmealId}, #{sc.dishFlavor}, #{sc.amount},
+            #{sc.createTime},
+            #{sc.number})
+        </foreach>
+    </insert>
     <update id="updateNumberById">
         update shopping_cart
         set number=number + 1

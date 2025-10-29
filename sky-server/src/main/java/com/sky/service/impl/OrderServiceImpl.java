@@ -153,6 +153,7 @@ public class OrderServiceImpl implements OrderService {
 
     /**
      * 根据订单id查询订单详情
+     *
      * @param id
      * @return
      */
@@ -162,7 +163,7 @@ public class OrderServiceImpl implements OrderService {
         Orders orders = orderMapper.getByOrderId(id);
         // 用于封装给前端返回的数据
         OrderVO orderVO = new OrderVO();
-        BeanUtils.copyProperties(orders,orderVO);
+        BeanUtils.copyProperties(orders, orderVO);
         List<OrderDetail> orderDetails = orderDetailMapper.getByOrderId(id);
         orderVO.setOrderDetailList(orderDetails);
         return orderVO;
@@ -170,6 +171,7 @@ public class OrderServiceImpl implements OrderService {
 
     /**
      * 取消订单
+     *
      * @param id
      */
     @Override
@@ -178,5 +180,27 @@ public class OrderServiceImpl implements OrderService {
         orders.setId(id);
         orders.setStatus(Orders.CANCELLED);
         orderMapper.update(orders);
+    }
+
+    /**
+     * 再来一单
+     *
+     * @param id
+     */
+    @Override
+    public void getOneAgain(Long id) {
+        Long userId = BaseContext.getCurrentId();
+        // 业务流程：将该订单的订单详情重新加入到购物车中
+        List<OrderDetail> orderDetails = orderDetailMapper.getByOrderId(id);
+        // 用于封装购物车对象，插入数据库表
+        List<ShoppingCart> shoppingCarts = new ArrayList<>();
+        for (OrderDetail orderDetail : orderDetails) {
+            ShoppingCart shoppingCart = new ShoppingCart();
+            BeanUtils.copyProperties(orderDetail, shoppingCart);
+            shoppingCart.setUserId(userId);
+            shoppingCart.setCreateTime(LocalDateTime.now());
+            shoppingCarts.add(shoppingCart);
+        }
+        shoppingCartMapper.bantchInsert(shoppingCarts);
     }
 }

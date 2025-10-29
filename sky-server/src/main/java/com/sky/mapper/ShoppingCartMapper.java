@@ -61,4 +61,9 @@ public interface ShoppingCartMapper {
     @Update(value = "update shopping_cart set number=number-1 where id = #{id}")
     void subNumber(Long id);
 
+    /**
+     * 批量增加购物车，用于再来一单
+     * @param shoppingCarts
+     */
+    void bantchInsert(List<ShoppingCart> shoppingCarts);
 }

@@ -93,4 +93,17 @@ public class OrderController {
         orderService.cancelOrder(id);
         return Result.success();
     }
+
+    /**
+     * 再来一单
+     * @param id
+     * @return
+     */
+    @ApiOperation(value = "再来一单")
+    @PostMapping(value = "/repetition/{id}")
+    public Result getOneAgain(@PathVariable(value = "id") Long id){
+        log.info("orderId = {}",id);
+        orderService.getOneAgain(id);
+        return Result.success();
+    }
 }
