@@ -150,4 +150,21 @@ public class OrderServiceImpl implements OrderService {
         }
         return new PageResult(pageOrders.getTotal(), list);
     }
+
+    /**
+     * 根据订单id查询订单详情
+     * @param id
+     * @return
+     */
+    @Override
+    public OrderVO getOrderDetailByOrderId(Long id) {
+        // 根据订单id查找订单信息
+        Orders orders = orderMapper.getByOrderId(id);
+        // 用于封装给前端返回的数据
+        OrderVO orderVO = new OrderVO();
+        BeanUtils.copyProperties(orders,orderVO);
+        List<OrderDetail> orderDetails = orderDetailMapper.getByOrderId(id);
+        orderVO.setOrderDetailList(orderDetails);
+        return orderVO;
+    }
 }

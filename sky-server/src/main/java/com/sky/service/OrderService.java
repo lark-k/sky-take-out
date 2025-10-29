@@ -4,6 +4,7 @@ import com.sky.dto.OrdersPaymentDTO;
 import com.sky.dto.OrdersSubmitDTO;
 import com.sky.result.PageResult;
 import com.sky.vo.OrderSubmitVO;
+import com.sky.vo.OrderVO;
 
 /**
  * @Author 梁科
@@ -32,4 +33,11 @@ public interface OrderService {
      * @return
      */
     PageResult pageQueryHistoryOrder(Integer page, Integer pageSize, Integer status);
+
+    /**
+     * 根据订单id查询订单详情
+     * @param id
+     * @return
+     */
+    OrderVO getOrderDetailByOrderId(Long id);
 }
