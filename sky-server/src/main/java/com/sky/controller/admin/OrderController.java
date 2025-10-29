@@ -2,6 +2,7 @@ package com.sky.controller.admin;
 
 import com.sky.dto.OrdersConfirmDTO;
 import com.sky.dto.OrdersPageQueryDTO;
+import com.sky.dto.OrdersRejectionDTO;
 import com.sky.result.PageResult;
 import com.sky.result.Result;
 import com.sky.service.OrderService;
@@ -43,6 +44,7 @@ public class OrderController {
 
     /**
      * 获取各个状态的订单数量
+     *
      * @return
      */
     @GetMapping(value = "/statistics")
@@ -54,24 +56,41 @@ public class OrderController {
 
     /**
      * 查询订单详情
+     *
      * @return
      */
     @ApiOperation(value = "查询订单详情")
     @GetMapping(value = "/details/{id}")
-    public Result<OrderVO> getOrderDetail(@PathVariable(value = "id") Long id){
+    public Result<OrderVO> getOrderDetail(@PathVariable(value = "id") Long id) {
         OrderVO orderVO = orderService.getOrderDetailByOrderId(id);
         return Result.success(orderVO);
     }
 
     /**
      * 接单
+     *
      * @return
      */
     @ApiOperation(value = "接单")
     @PutMapping(value = "/confirm")
-    public Result confirm(@RequestBody OrdersConfirmDTO ordersConfirmDTO){
-        log.info("ordersConfirmDTO = {}",ordersConfirmDTO);
+    public Result confirm(@RequestBody OrdersConfirmDTO ordersConfirmDTO) {
+        log.info("ordersConfirmDTO = {}", ordersConfirmDTO);
         orderService.confirmOrder(ordersConfirmDTO);
         return Result.success();
     }
+
+    /**
+     * 拒单
+     *
+     * @return
+     */
+    @PutMapping(value = "/rejection")
+    @ApiOperation(value = "拒单")
+    public Result rejection(@RequestBody OrdersRejectionDTO ordersRejectionDTO) {
+        log.info("ordersRejectionDTO = {}",ordersRejectionDTO);
+        orderService.rejectOrder(ordersRejectionDTO);
+        return Result.success();
+    }
+
+
 }
