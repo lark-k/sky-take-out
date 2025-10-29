@@ -1,0 +1,42 @@
+package com.sky.controller.admin;
+
+import com.sky.dto.OrdersPageQueryDTO;
+import com.sky.result.PageResult;
+import com.sky.result.Result;
+import com.sky.service.OrderService;
+import com.sky.vo.OrderVO;
+import io.swagger.annotations.Api;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import javax.annotation.Resource;
+
+/**
+ * @Author 梁科
+ * @Version 1.0
+ * @ Date 2025/10/29 19:07
+ */
+@RequestMapping(value = "/admin/order")
+@Slf4j
+@Api(tags = "管理端订单相关接口")
+@RestController(value = "adminOrderController")
+public class OrderController {
+
+    @Resource
+    private OrderService orderService;
+
+    /**
+     * 管理端订单条件分页查询
+     *
+     * @param ordersPageQueryDTO
+     * @return
+     */
+    @GetMapping(value = "/conditionSearch")
+    public Result<PageResult> pageQuery(OrdersPageQueryDTO ordersPageQueryDTO) {
+        log.info("ordersPageQueryDTO = {}", ordersPageQueryDTO);
+        PageResult pageResult = orderService.pageQueryOnAdmin(ordersPageQueryDTO);
+        return Result.success(pageResult);
+    }
+}

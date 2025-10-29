@@ -1,5 +1,6 @@
 package com.sky.service;
 
+import com.sky.dto.OrdersPageQueryDTO;
 import com.sky.dto.OrdersPaymentDTO;
 import com.sky.dto.OrdersSubmitDTO;
 import com.sky.result.PageResult;
@@ -52,4 +53,11 @@ public interface OrderService {
      * @param id
      */
     void getOneAgain(Long id);
+
+    /**
+     * 管理端订单条件分页查询
+     * @param ordersPageQueryDTO
+     * @return
+     */
+    PageResult pageQueryOnAdmin(OrdersPageQueryDTO ordersPageQueryDTO);
 }

@@ -179,6 +179,7 @@ public class OrderServiceImpl implements OrderService {
         Orders orders = new Orders();
         orders.setId(id);
         orders.setStatus(Orders.CANCELLED);
+        orders.setCancelTime(LocalDateTime.now());
         orderMapper.update(orders);
     }
 
@@ -202,5 +203,30 @@ public class OrderServiceImpl implements OrderService {
             shoppingCarts.add(shoppingCart);
         }
         shoppingCartMapper.bantchInsert(shoppingCarts);
+    }
+
+    /**
+     * 管理端订单条件分页查询
+     * @param ordersPageQueryDTO
+     * @return
+     */
+    @Override
+    public PageResult pageQueryOnAdmin(OrdersPageQueryDTO ordersPageQueryDTO) {
+        // 用于封装数据返回给前端
+        List<OrderVO> list = new ArrayList<>();
+        // 开始分页查询
+        PageHelper.startPage(ordersPageQueryDTO.getPage(),ordersPageQueryDTO.getPageSize());
+        Page<Orders> ordersPage = orderMapper.pageQuery(ordersPageQueryDTO);
+        for (Orders orders : ordersPage) {
+            OrderVO orderVO = new OrderVO();
+            // 将javabean转换为VO
+            BeanUtils.copyProperties(orders,orderVO);
+            Long id = orders.getId();
+            List<OrderDetail> orderDetails = orderDetailMapper.getByOrderId(id);
+            orderVO.setOrderDishes(orderDetails.toString());
+            list.add(orderVO);
+        }
+        PageResult pageResult = new PageResult(ordersPage.getTotal(), list);
+        return pageResult;
     }
 }
