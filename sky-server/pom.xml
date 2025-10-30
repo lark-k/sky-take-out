@@ -56,6 +56,7 @@
             <artifactId>lombok</artifactId>
         </dependency>
 
+        <!--该依赖可以将java对象转换为json字符串（通常是将信息先封装到Map中，然后将map转换为json字符串）-->
         <dependency>
             <groupId>com.alibaba</groupId>
             <artifactId>fastjson</artifactId>
@@ -96,6 +97,7 @@
             <artifactId>spring-boot-starter-cache</artifactId>
         </dependency>
 
+        <!--引入使用websocket必要的依赖-->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-websocket</artifactId>

@@ -22,6 +22,7 @@ import com.sky.utils.HttpClientUtil;
 import com.sky.vo.OrderStatisticsVO;
 import com.sky.vo.OrderSubmitVO;
 import com.sky.vo.OrderVO;
+import com.sky.websocketserver.WebSocketServer;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Value;
@@ -53,6 +54,8 @@ public class OrderServiceImpl implements OrderService {
     private OrderDetailMapper orderDetailMapper;
     @Resource
     private UserMapper userMapper;
+    @Resource
+    private WebSocketServer webSocketServer;
 
     /**
      * 通过读取配置文件注入店铺地址信息
@@ -137,6 +140,24 @@ public class OrderServiceImpl implements OrderService {
         orders.setCheckoutTime(LocalDateTime.now());
         orders.setPayMethod(ordersPaymentDTO.getPayMethod());
         orderMapper.update(orders);
+
+        // 付款成功后使用websocket与前端建立长连接，推送来单提醒信息
+        // 先将需要传给前端的信息封装到map中，然后直接将map转换为json字符串再发给前端即可！！！
+        /*
+        <!--该依赖可以将java对象转换为json字符串（通常是将信息先封装到Map中，然后将map转换为json字符串）-->
+        <dependency>
+            <groupId>com.alibaba</groupId>
+            <artifactId>fastjson</artifactId>
+        </dependency>
+         */
+        Map<String, Object> map = new HashMap<>();
+        // 规定type=1表示来单提醒，type=2表示客户催单
+        map.put("type",1);
+        map.put("orderId",orders.getId());
+        map.put("content","订单号：" + ordersPaymentDTO.getOrderNumber());
+        String json = JSON.toJSONString(map);
+        webSocketServer.sendToAllClient(json);
+
     }
 
     /**
