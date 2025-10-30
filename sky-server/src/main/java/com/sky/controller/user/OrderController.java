@@ -106,4 +106,15 @@ public class OrderController {
         orderService.getOneAgain(id);
         return Result.success();
     }
+
+    /**
+     * 用户催单
+     * @return
+     */
+    @GetMapping(value = "/reminder/{id}")
+    @ApiOperation(value = "用户催单")
+    public Result reminder(@PathVariable(value = "id") Long id){
+        orderService.reminder(id);
+        return Result.success();
+    }
 }
