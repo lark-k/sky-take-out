@@ -51,3 +51,7 @@ sky:
   wechat:
     appid: ${sky.wechat.appid}
     secret: ${sky.wechat.secret}
+  shop:   # 店铺所在地址
+    address: 江苏省南京市浦口区南京信息工程大学东苑
+  baidu:
+    ak: AUeMkk84wFHuOZCE85NxaPhkef7N1nXN
