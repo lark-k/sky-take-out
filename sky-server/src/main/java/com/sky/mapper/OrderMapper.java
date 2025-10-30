@@ -6,6 +6,9 @@ import com.sky.entity.Orders;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 
+import java.time.LocalDateTime;
+import java.util.List;
+
 /**
  * @Author 梁科
  * @Version 1.0
@@ -15,12 +18,14 @@ import org.apache.ibatis.annotations.Select;
 public interface OrderMapper {
     /**
      * 插入order表
+     *
      * @param orders
      */
     void insert(Orders orders);
 
     /**
      * 根据订单号查询订单
+     *
      * @param orderNumber
      * @return
      */
@@ -29,12 +34,14 @@ public interface OrderMapper {
 
     /**
      * 根据订单id修改订单信息
+     *
      * @param orders
      */
     void update(Orders orders);
 
     /**
      * 分页查询历史订单
+     *
      * @param ordersPageQueryDTO
      * @return
      */
@@ -42,6 +49,7 @@ public interface OrderMapper {
 
     /**
      * 根据订单id查找订单信息
+     *
      * @param id
      * @return
      */
@@ -50,20 +58,31 @@ public interface OrderMapper {
 
     /**
      * 获取待接单数量
+     *
      * @return
      */
     Integer getToBeConfirmed();
 
     /**
      * 获取待派送数量
+     *
      * @return
      */
     Integer getConfirmed();
 
     /**
      * 获取派送中数量
+     *
      * @return
      */
     Integer getDeliveryInProgress();
 
+    /**
+     * 根据订单状态和下单时间查找订单
+     * @param status
+     * @param time
+     * @return
+     */
+    @Select(value = "select * from orders where status = #{status} and order_time < #{time}")
+    List<Orders> getByStatusWithOrderTime(Integer status, LocalDateTime time);
 }
