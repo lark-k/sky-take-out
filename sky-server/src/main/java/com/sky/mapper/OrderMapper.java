@@ -93,4 +93,11 @@ public interface OrderMapper {
      * @return
      */
     Double getAmount(Map map);
+
+    /**
+     * 订单统计
+     * @param map
+     * @return
+     */
+    Integer getOrderCount(Map map);
 }

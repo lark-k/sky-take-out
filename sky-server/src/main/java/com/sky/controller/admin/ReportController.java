@@ -3,6 +3,7 @@ package com.sky.controller.admin;
 import com.sky.result.Result;
 import com.sky.service.OrderService;
 import com.sky.service.UserService;
+import com.sky.vo.OrderReportVO;
 import com.sky.vo.TurnoverReportVO;
 import com.sky.vo.UserReportVO;
 import io.swagger.annotations.Api;
@@ -55,8 +56,21 @@ public class ReportController {
     @GetMapping(value = "/userStatistics")
     public Result<UserReportVO> userStatistics(@DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate begin,
                                                @DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate end){
-        log.info("营业额：{},{}", begin, end);
+        log.info("用户统计：{},{}", begin, end);
         UserReportVO userReportVO = userService.getUserStatistics(begin,end);
         return Result.success(userReportVO);
+    }
+
+    /**
+     * 订单统计
+     * @return
+     */
+    @ApiOperation(value = "订单统计")
+    @GetMapping(value = "/ordersStatistics")
+    public Result<OrderReportVO> orderStatistics(@DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate begin,
+                                                 @DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate end){
+        log.info("订单统计：{},{}", begin, end);
+        OrderReportVO orderReportVO = orderService.orderStatistics(begin,end);
+        return Result.success(orderReportVO);
     }
 }

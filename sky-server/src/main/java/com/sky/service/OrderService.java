@@ -2,10 +2,7 @@ package com.sky.service;
 
 import com.sky.dto.*;
 import com.sky.result.PageResult;
-import com.sky.vo.OrderStatisticsVO;
-import com.sky.vo.OrderSubmitVO;
-import com.sky.vo.OrderVO;
-import com.sky.vo.TurnoverReportVO;
+import com.sky.vo.*;
 
 import java.time.LocalDate;
 
@@ -112,4 +109,12 @@ public interface OrderService {
      * @return
      */
     TurnoverReportVO getTurnoverReport(LocalDate begin, LocalDate end);
+
+    /**
+     * 订单统计
+     * @param begin
+     * @param end
+     * @return
+     */
+    OrderReportVO orderStatistics(LocalDate begin, LocalDate end);
 }
