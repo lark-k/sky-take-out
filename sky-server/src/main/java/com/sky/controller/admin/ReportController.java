@@ -1,0 +1,43 @@
+package com.sky.controller.admin;
+
+import com.sky.result.Result;
+import com.sky.service.OrderService;
+import com.sky.vo.TurnoverReportVO;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import javax.annotation.Resource;
+import java.time.LocalDate;
+
+/**
+ * @Author 梁科
+ * @Version 1.0
+ * @ Date 2025/10/31 12:30
+ */
+@Slf4j
+@Api(tags = "数据统计相关接口")
+@RestController
+@RequestMapping(value = "/admin/report")
+public class ReportController {
+    @Resource
+    private OrderService orderService;
+
+    /**
+     * 营业额
+     *
+     * @return
+     */
+    @ApiOperation(value = "营业额")
+    @GetMapping(value = "/turnoverStatistics")
+    public Result<TurnoverReportVO> turnoverReport(@DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate begin,
+                                                   @DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate end) {
+        log.info("营业额：{},{}", begin, end);
+        TurnoverReportVO turnoverReportVO = orderService.getTurnoverReport(begin,end);
+        return Result.success(turnoverReportVO);
+    }
+}

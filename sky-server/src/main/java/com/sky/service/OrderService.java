@@ -5,6 +5,9 @@ import com.sky.result.PageResult;
 import com.sky.vo.OrderStatisticsVO;
 import com.sky.vo.OrderSubmitVO;
 import com.sky.vo.OrderVO;
+import com.sky.vo.TurnoverReportVO;
+
+import java.time.LocalDate;
 
 /**
  * @Author 梁科
@@ -101,4 +104,12 @@ public interface OrderService {
      * @param id
      */
     void reminder(Long id);
+
+    /**
+     * 营业额统计
+     * @param begin
+     * @param end
+     * @return
+     */
+    TurnoverReportVO getTurnoverReport(LocalDate begin, LocalDate end);
 }

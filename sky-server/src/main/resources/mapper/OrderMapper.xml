@@ -115,12 +115,33 @@
         order by order_time DESC
     </select>
     <select id="getToBeConfirmed" resultType="java.lang.Integer">
-        select count(id) from orders where status = 2
+        select count(id)
+        from orders
+        where status = 2
     </select>
     <select id="getConfirmed" resultType="java.lang.Integer">
-        select count(id) from orders where status = 3
+        select count(id)
+        from orders
+        where status = 3
     </select>
     <select id="getDeliveryInProgress" resultType="java.lang.Integer">
-        select count(id) from orders where status = 4
+        select count(id)
+        from orders
+        where status = 4
+    </select>
+    <select id="getAmount" resultType="java.lang.Double">
+        select sum(amount)
+        from orders
+        <where>
+            <if test="begin!=null">
+                and order_time &gt; #{begin}
+            </if>
+            <if test="end!=null">
+                and order_time &lt; #{end}
+            </if>
+            <if test="status!=null">
+                and `status` = #{status}
+            </if>
+        </where>
     </select>
 </mapper>

@@ -22,15 +22,19 @@ import com.sky.utils.HttpClientUtil;
 import com.sky.vo.OrderStatisticsVO;
 import com.sky.vo.OrderSubmitVO;
 import com.sky.vo.OrderVO;
+import com.sky.vo.TurnoverReportVO;
 import com.sky.websocketserver.WebSocketServer;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -152,9 +156,9 @@ public class OrderServiceImpl implements OrderService {
          */
         Map<String, Object> map = new HashMap<>();
         // 规定type=1表示来单提醒，type=2表示客户催单
-        map.put("type",1);
-        map.put("orderId",orders.getId());
-        map.put("content","订单号：" + ordersPaymentDTO.getOrderNumber());
+        map.put("type", 1);
+        map.put("orderId", orders.getId());
+        map.put("content", "订单号：" + ordersPaymentDTO.getOrderNumber());
         String json = JSON.toJSONString(map);
         webSocketServer.sendToAllClient(json);
 
@@ -436,20 +440,64 @@ public class OrderServiceImpl implements OrderService {
 
     /**
      * 用户催单
+     *
      * @param id
      */
     @Override
     public void reminder(Long id) {
         Orders orders = orderMapper.getByOrderId(id);
         // 判断订单是否存在
-        if(orders == null){
+        if (orders == null) {
             throw new OrderBusinessException(MessageConstant.ORDER_NOT_FOUND);
         }
         Map map = new HashMap();
-        map.put("type",2);
-        map.put("orderId",orders.getId());
-        map.put("content","订单号：" + orders.getNumber());
+        map.put("type", 2);
+        map.put("orderId", orders.getId());
+        map.put("content", "订单号：" + orders.getNumber());
         String json = JSON.toJSONString(map);
         webSocketServer.sendToAllClient(json);
+    }
+
+    /**
+     * 营业额统计
+     *
+     * @param begin
+     * @param end
+     * @return
+     */
+    @Override
+    public TurnoverReportVO getTurnoverReport(LocalDate begin, LocalDate end) {
+        // 存放日期序列
+        List<LocalDate> dateList = new ArrayList<>();
+        dateList.add(begin);
+        while (!begin.equals(end)) {
+            begin = begin.plusDays(1);
+            dateList.add(begin);
+        }
+        // 存放每天对应的营业额
+        List<Double> numberList = new ArrayList<>();
+        // 遍历日期集合，取出每一天的已完成订单的营业额
+        for (LocalDate date : dateList) {
+            // 每天的开始时间
+            LocalDateTime beginTime = LocalDateTime.of(date, LocalTime.MIN);
+            // 每天的结束时间
+            LocalDateTime endTime = LocalDateTime.of(date, LocalTime.MAX);
+            // 已完成的订单
+            Integer status = Orders.COMPLETED;
+            Map map = new HashMap();
+            map.put("begin", beginTime);
+            map.put("end", endTime);
+            map.put("status", status);
+            Double amount = orderMapper.getAmount(map);
+            // 防止查询营业额为0时，amount为null造成数据错误
+            if(amount == null){
+                amount = 0.0;
+            }
+            numberList.add(amount);
+        }
+        return TurnoverReportVO.builder()
+                .dateList(StringUtils.join(dateList, ","))
+                .turnoverList(StringUtils.join(numberList, ","))
+                .build();
     }
 }

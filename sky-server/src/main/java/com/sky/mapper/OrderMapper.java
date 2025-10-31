@@ -8,6 +8,7 @@ import org.apache.ibatis.annotations.Select;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Map;
 
 /**
  * @Author 梁科
@@ -85,4 +86,11 @@ public interface OrderMapper {
      */
     @Select(value = "select * from orders where status = #{status} and order_time < #{time}")
     List<Orders> getByStatusWithOrderTime(Integer status, LocalDateTime time);
+
+    /**
+     * 营业额
+     * @param map
+     * @return
+     */
+    Double getAmount(Map map);
 }
