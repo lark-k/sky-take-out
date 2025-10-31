@@ -11,6 +11,7 @@ import com.sky.service.WorkSpaceService;
 import com.sky.vo.BusinessDataVO;
 import com.sky.vo.DishOverViewVO;
 import com.sky.vo.OrderOverViewVO;
+import com.sky.vo.SetmealOverViewVO;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
@@ -129,6 +130,20 @@ public class WorkSpaceServiceImpl implements WorkSpaceService {
         // 停售菜品数量
         Integer discontinued = dishMapper.dishCountByStatus(StatusConstant.DISABLE);
         return DishOverViewVO.builder()
+                .sold(sold)
+                .discontinued(discontinued)
+                .build();
+    }
+
+    /**
+     * 工作台查看套餐总览数据
+     * @return
+     */
+    @Override
+    public SetmealOverViewVO overviewSetmeals() {
+        Integer sold = setmealMapper.setmealCountByStatus(StatusConstant.ENABLE);
+        Integer discontinued = setmealMapper.setmealCountByStatus(StatusConstant.DISABLE);
+        return SetmealOverViewVO.builder()
                 .sold(sold)
                 .discontinued(discontinued)
                 .build();

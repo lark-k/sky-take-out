@@ -80,4 +80,12 @@ public interface SetmealMapper {
      * @return
      */
     List<DishItemVO> getDishBySetmealId(Long id);
+
+    /**
+     * 根据套餐状态查看套餐个数
+     * @param status
+     * @return
+     */
+    @Select(value = "select count(id) from setmeal where status = #{status}")
+    Integer setmealCountByStatus(Integer status);
 }
