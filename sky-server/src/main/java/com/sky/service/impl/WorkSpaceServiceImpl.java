@@ -1,10 +1,15 @@
 package com.sky.service.impl;
 
+import com.sky.constant.MessageConstant;
+import com.sky.constant.StatusConstant;
 import com.sky.entity.Orders;
+import com.sky.mapper.DishMapper;
 import com.sky.mapper.OrderMapper;
+import com.sky.mapper.SetmealMapper;
 import com.sky.mapper.UserMapper;
 import com.sky.service.WorkSpaceService;
 import com.sky.vo.BusinessDataVO;
+import com.sky.vo.DishOverViewVO;
 import com.sky.vo.OrderOverViewVO;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -26,6 +31,10 @@ public class WorkSpaceServiceImpl implements WorkSpaceService {
     private OrderMapper orderMapper;
     @Resource
     private UserMapper userMapper;
+    @Resource
+    private DishMapper dishMapper;
+    @Resource
+    private SetmealMapper setmealMapper;
 
     /**
      * 查询今日运营数据
@@ -106,6 +115,22 @@ public class WorkSpaceServiceImpl implements WorkSpaceService {
                 .completedOrders(completedOrders)
                 .deliveredOrders(deliveredOrders)
                 .waitingOrders(waitingOrders)
+                .build();
+    }
+
+    /**
+     * 工作台查看菜品总览数据
+     * @return
+     */
+    @Override
+    public DishOverViewVO dishOverView() {
+        // 起售菜品数量
+        Integer sold = dishMapper.dishCountByStatus(StatusConstant.ENABLE);
+        // 停售菜品数量
+        Integer discontinued = dishMapper.dishCountByStatus(StatusConstant.DISABLE);
+        return DishOverViewVO.builder()
+                .sold(sold)
+                .discontinued(discontinued)
                 .build();
     }
 }

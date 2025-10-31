@@ -75,4 +75,12 @@ public interface DishMapper {
      * @return
      */
     List<DishVO> getDishWithFlavorByCategoryId(Long categoryId);
+
+    /**
+     * 根据状态查询菜品个数
+     * @param status
+     * @return
+     */
+    @Select(value = "select count(id) from dish where status = #{status}")
+    Integer dishCountByStatus(Integer status);
 }
