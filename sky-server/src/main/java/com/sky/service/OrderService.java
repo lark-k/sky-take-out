@@ -117,4 +117,12 @@ public interface OrderService {
      * @return
      */
     OrderReportVO orderStatistics(LocalDate begin, LocalDate end);
+
+    /**
+     * 商品销量top10
+     * @param begin
+     * @param end
+     * @return
+     */
+    SalesTop10ReportVO salesTop10Report(LocalDate begin, LocalDate end);
 }

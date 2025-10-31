@@ -4,6 +4,7 @@ import com.sky.result.Result;
 import com.sky.service.OrderService;
 import com.sky.service.UserService;
 import com.sky.vo.OrderReportVO;
+import com.sky.vo.SalesTop10ReportVO;
 import com.sky.vo.TurnoverReportVO;
 import com.sky.vo.UserReportVO;
 import io.swagger.annotations.Api;
@@ -72,5 +73,20 @@ public class ReportController {
         log.info("订单统计：{},{}", begin, end);
         OrderReportVO orderReportVO = orderService.orderStatistics(begin,end);
         return Result.success(orderReportVO);
+    }
+
+    /**
+     * 商品销量top10
+     * @param begin
+     * @param end
+     * @return
+     */
+    @ApiOperation(value = "商品销量top10")
+    @GetMapping(value = "/top10")
+    public Result<SalesTop10ReportVO> salesTop10Report(@DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate begin,
+                                                       @DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate end){
+        log.info("商品销量top10：{},{}", begin, end);
+        SalesTop10ReportVO salesTop10ReportVO = orderService.salesTop10Report(begin,end);
+        return Result.success(salesTop10ReportVO);
     }
 }

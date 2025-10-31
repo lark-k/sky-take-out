@@ -158,4 +158,21 @@
             </if>
         </where>
     </select>
+    <select id="getTop10" resultType="com.sky.dto.GoodsSalesDTO">
+        select name, SUM(order_detail.number) as number
+        from order_detail,orders
+        where order_detail.order_id = orders.id
+        <if test="begin!=null">
+            and order_time &gt; #{begin}
+        </if>
+        <if test="end!=null">
+            and order_time &lt; #{end}
+        </if>
+        <if test="status!=null">
+            and status = #{status}
+        </if>
+        group by name
+        order by number DESC
+        limit 0,10
+    </select>
 </mapper>
