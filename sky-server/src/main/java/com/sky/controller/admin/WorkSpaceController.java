@@ -3,6 +3,7 @@ package com.sky.controller.admin;
 import com.sky.result.Result;
 import com.sky.service.WorkSpaceService;
 import com.sky.vo.BusinessDataVO;
+import com.sky.vo.OrderOverViewVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
@@ -29,7 +30,8 @@ public class WorkSpaceController {
     private WorkSpaceService workSpaceService;
 
     /**
-     * 查询今日运营数据
+     * 工作台查询今日运营数据
+     *
      * @return
      */
     @ApiOperation(value = "查询今日运营数据")
@@ -38,8 +40,20 @@ public class WorkSpaceController {
         LocalDate date = LocalDate.now();
         LocalDateTime begin = LocalDateTime.of(date, LocalTime.MIN);
         LocalDateTime end = LocalDateTime.of(date, LocalTime.MAX);
-        log.info("begin = {},end = {}",begin,end);
-        BusinessDataVO businessDataVO = workSpaceService.getBusinessData(begin,end);
+        log.info("begin = {},end = {}", begin, end);
+        BusinessDataVO businessDataVO = workSpaceService.getBusinessData(begin, end);
         return Result.success(businessDataVO);
     }
+
+    /**
+     * 工作台查看订单管理数据
+     * @return
+     */
+    @GetMapping(value = "/overviewOrders")
+    @ApiOperation(value = "工作台查看订单管理数据")
+    public Result<OrderOverViewVO> overviewOrders() {
+        OrderOverViewVO orderOverViewVO = workSpaceService.overviewOrders();
+        return Result.success(orderOverViewVO);
+    }
+
 }
