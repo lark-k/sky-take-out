@@ -1,0 +1,45 @@
+package com.sky.controller.admin;
+
+import com.sky.result.Result;
+import com.sky.service.WorkSpaceService;
+import com.sky.vo.BusinessDataVO;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import javax.annotation.Resource;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+
+/**
+ * @Author 梁科
+ * @Version 1.0
+ * @ Date 2025/10/31 20:13
+ */
+@Slf4j
+@Api(tags = "工作台相关接口")
+@RequestMapping(value = "/admin/workspace")
+@RestController
+public class WorkSpaceController {
+    @Resource
+    private WorkSpaceService workSpaceService;
+
+    /**
+     * 查询今日运营数据
+     * @return
+     */
+    @ApiOperation(value = "查询今日运营数据")
+    @GetMapping(value = "/businessData")
+    public Result<BusinessDataVO> businessData() {
+        LocalDate date = LocalDate.now();
+        LocalDateTime begin = LocalDateTime.of(date, LocalTime.MIN);
+        LocalDateTime end = LocalDateTime.of(date, LocalTime.MAX);
+        log.info("begin = {},end = {}",begin,end);
+        BusinessDataVO businessDataVO = workSpaceService.getBusinessData(begin,end);
+        return Result.success(businessDataVO);
+    }
+}
