@@ -8,12 +8,18 @@ import com.sky.mapper.UserMapper;
 import com.sky.properties.WeChatProperties;
 import com.sky.service.UserService;
 import com.sky.utils.HttpClientUtil;
+import com.sky.vo.UserReportVO;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -62,5 +68,51 @@ public class UserServiceImpl implements UserService {
             userMapper.save(user);
         }
         return user;
+    }
+
+    /**
+     * 用户统计
+     *
+     * @param begin
+     * @param end
+     * @return
+     */
+    @Override
+    public UserReportVO getUserStatistics(LocalDate begin, LocalDate end) {
+        // 存放日期序列
+        List<LocalDate> dateList = new ArrayList<>();
+        dateList.add(begin);
+        while (!begin.equals(end)) {
+            begin = begin.plusDays(1);
+            dateList.add(begin);
+        }
+        // 存放截止到每天的总用户数量
+        List<Integer> totalUserList = new ArrayList<>();
+        // 存放截止到每天的新用户数量
+        List<Integer> newUserList = new ArrayList<>();
+        for (LocalDate date : dateList) {
+            // 该天的开始时间
+            LocalDateTime beginTime = LocalDateTime.of(date, LocalTime.MIN);
+            // 该天的结束时间
+            LocalDateTime endTime = LocalDateTime.of(date, LocalTime.MAX);
+            Map map = new HashMap();
+            map.put("end", endTime);
+            Integer totalUserNumber = userMapper.getUserNumber(map);
+            if (totalUserNumber == null) {
+                totalUserNumber = 0;
+            }
+            totalUserList.add(totalUserNumber);
+            map.put("begin", beginTime);
+            Integer newUserNumber = userMapper.getUserNumber(map);
+            if (newUserNumber == null) {
+                newUserNumber = 0;
+            }
+            newUserList.add(newUserNumber);
+        }
+        return UserReportVO.builder()
+                .dateList(StringUtils.join(dateList, ","))
+                .totalUserList(StringUtils.join(totalUserList, ","))
+                .newUserList(StringUtils.join(newUserList, ","))
+                .build();
     }
 }

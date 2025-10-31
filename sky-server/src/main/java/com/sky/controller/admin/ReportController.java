@@ -2,7 +2,9 @@ package com.sky.controller.admin;
 
 import com.sky.result.Result;
 import com.sky.service.OrderService;
+import com.sky.service.UserService;
 import com.sky.vo.TurnoverReportVO;
+import com.sky.vo.UserReportVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
@@ -26,6 +28,8 @@ import java.time.LocalDate;
 public class ReportController {
     @Resource
     private OrderService orderService;
+    @Resource
+    private UserService userService;
 
     /**
      * 营业额
@@ -39,5 +43,20 @@ public class ReportController {
         log.info("营业额：{},{}", begin, end);
         TurnoverReportVO turnoverReportVO = orderService.getTurnoverReport(begin,end);
         return Result.success(turnoverReportVO);
+    }
+
+    /**
+     * 用户统计
+     * @param begin
+     * @param end
+     * @return
+     */
+    @ApiOperation(value = "用户统计")
+    @GetMapping(value = "/userStatistics")
+    public Result<UserReportVO> userStatistics(@DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate begin,
+                                               @DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate end){
+        log.info("营业额：{},{}", begin, end);
+        UserReportVO userReportVO = userService.getUserStatistics(begin,end);
+        return Result.success(userReportVO);
     }
 }

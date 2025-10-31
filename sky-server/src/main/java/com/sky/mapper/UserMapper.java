@@ -4,6 +4,8 @@ import com.sky.entity.User;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 
+import java.util.Map;
+
 /**
  * @Author 梁科
  * @Version 1.0
@@ -24,4 +26,11 @@ public interface UserMapper {
      * @param user
      */
     void save(User user);
+
+    /**
+     * 用户统计
+     * @param map
+     * @return
+     */
+    Integer getUserNumber(Map map);
 }
