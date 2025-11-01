@@ -5,6 +5,7 @@ import com.sky.vo.DishOverViewVO;
 import com.sky.vo.OrderOverViewVO;
 import com.sky.vo.SetmealOverViewVO;
 
+import javax.servlet.http.HttpServletResponse;
 import java.time.LocalDateTime;
 
 /**
@@ -38,4 +39,10 @@ public interface WorkSpaceService {
      * @return
      */
     SetmealOverViewVO overviewSetmeals();
+
+    /**
+     * 导出excel报表
+     * @param response
+     */
+    void exportExcel(HttpServletResponse response);
 }

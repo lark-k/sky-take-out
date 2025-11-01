@@ -3,6 +3,7 @@ package com.sky.controller.admin;
 import com.sky.result.Result;
 import com.sky.service.OrderService;
 import com.sky.service.UserService;
+import com.sky.service.WorkSpaceService;
 import com.sky.vo.OrderReportVO;
 import com.sky.vo.SalesTop10ReportVO;
 import com.sky.vo.TurnoverReportVO;
@@ -16,6 +17,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.annotation.Resource;
+import javax.servlet.http.HttpServletResponse;
 import java.time.LocalDate;
 
 /**
@@ -32,6 +34,8 @@ public class ReportController {
     private OrderService orderService;
     @Resource
     private UserService userService;
+    @Resource
+    private WorkSpaceService workSpaceService;
 
     /**
      * 营业额
@@ -88,5 +92,14 @@ public class ReportController {
         log.info("商品销量top10：{},{}", begin, end);
         SalesTop10ReportVO salesTop10ReportVO = orderService.salesTop10Report(begin,end);
         return Result.success(salesTop10ReportVO);
+    }
+    /**
+     * 导出excel报表
+     */
+    @ApiOperation(value = "导出excel报表")
+    @GetMapping(value = "/export")
+    public void exportExcel(HttpServletResponse response){
+        // 通过HttpServletResponse将文件给前端进行下载
+        workSpaceService.exportExcel(response);
     }
 }
